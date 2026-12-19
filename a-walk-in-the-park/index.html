@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Walk in the Park: a puzzle game for iPhone and iPad</title>
-<meta name="description" content="Lem the pigeon has never seen the ocean. Place the blocks, press Play and watch Lem walk. 80+ puzzles, from the park bench to the coast. No ads. No timers. No flying.">
+<meta name="description" content="A puzzle game where you can't steer. Place blocks, press Play and watch Lem walk the path you built. 80+ puzzles across 8 worlds. No ads. No timers.">
 <meta property="og:title" content="A Walk in the Park">
-<meta property="og:description" content="Lem the pigeon has never seen the ocean. 80+ puzzles, from the park bench to the coast. No ads. No timers. No flying.">
+<meta property="og:description" content="A puzzle game where you can't steer. Place blocks, press Play and watch Lem walk the path you built. 80+ puzzles. No ads. No timers.">
 <meta property="og:image" content="https://www.taylorbayouth.com/a-walk-in-the-park/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -56,15 +56,7 @@
   .hero .tag { font-size:clamp(20px, 2.4vw, 26px); font-weight:800; line-height:1.3; margin:0 0 10px; text-shadow:0 2px 12px rgba(0,0,0,.45); }
   .hero .sub { font-size:17px; font-weight:600; margin:0 0 28px; opacity:.95; text-shadow:0 2px 10px rgba(0,0,0,.45); }
 
-  /* Story */
-  .story { display:grid; grid-template-columns:140px 1fr; gap:36px; align-items:start; }
-  .story img { width:140px; border-radius:30px; box-shadow:0 12px 34px rgba(60,40,110,.25); }
-  .story p { color:var(--muted); }
-  blockquote { margin:22px 0; padding:4px 0 4px 20px; border-left:4px solid var(--gold); font-size:22px; font-weight:800; line-height:1.35; color:var(--ink); }
-  blockquote cite { display:block; margin-top:6px; font-size:15px; font-weight:600; font-style:normal; color:var(--muted); }
-
   /* Trailer */
-  .trailer { padding-top:0; }
   .trailer .frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 18px 50px rgba(60,40,110,.25); }
   .trailer iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
@@ -94,15 +86,9 @@
   .worlds { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; counter-reset:w; }
   .worlds figure { margin:0; background:var(--card); border-radius:16px; overflow:hidden; box-shadow:0 4px 16px rgba(60,40,110,.1); counter-increment:w; }
   .worlds img { aspect-ratio:4/3; object-fit:cover; width:100%; }
-  .worlds figcaption { padding:12px 16px 16px; font-size:15px; line-height:1.45; color:var(--muted); }
-  .worlds b { color:var(--ink); display:block; font-size:17px; font-weight:900; margin-bottom:2px; }
+  .worlds figcaption { padding:12px 16px 14px; font-size:15px; line-height:1.45; color:var(--muted); }
+  .worlds b { color:var(--ink); display:block; font-size:17px; font-weight:900; }
   .worlds b::before { content:counter(w) ". "; color:var(--purple); }
-
-  /* Facts */
-  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center; }
-  .facts div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 14px; }
-  .facts b { display:block; font-size:34px; font-weight:900; color:var(--purple); line-height:1.1; }
-  .facts span { font-size:15px; color:var(--muted); }
 
   /* Made */
   .made p { color:var(--muted); }
@@ -125,13 +111,10 @@
     .hero { min-height:auto; background-position:28% top; background-size:auto 62vh; background-color:#2a2140; }
     .hero::before { background:linear-gradient(to bottom, rgba(20,12,40,0) 30vh, #2a2140 62vh); }
     .hero .inner { padding:44vh 22px 52px; justify-content:center; }
-    .story { grid-template-columns:1fr; gap:22px; }
-    .story img { width:110px; border-radius:24px; }
     .clips { grid-template-columns:1fr; }
     .blocks { grid-template-columns:1fr; }
-    .facts { gap:10px; } .facts div { padding:18px 8px; } .facts b { font-size:28px; } .facts span { font-size:13px; }
     .worlds { gap:12px; }
-    .worlds figcaption { padding:10px 12px 12px; font-size:14px; }
+    .worlds figcaption { padding:10px 12px 10px; font-size:14px; }
     .cta { padding:96px 0 90px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .badge, .badge-play { transition:none; } }
@@ -147,8 +130,8 @@
   <div class="inner">
     <div class="copy">
       <img class="logo" src="/a-walk-in-the-park/img/logo.svg" alt="A Walk in the Park">
-      <p class="tag">Lem the pigeon has never seen the ocean.</p>
-      <p class="sub">Place the blocks, press Play and watch Lem walk.<br>80+ puzzles. No ads. No timers. No flying.</p>
+      <p class="tag">You can't steer the pigeon.<br>You can only build the path.</p>
+      <p class="sub">Place blocks, press Play and watch the plan work, or not.<br>80+ puzzles. No ads. No timers.</p>
       <div class="badges">
         <a class="badge js-store" href="https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757" aria-label="Download on the App Store">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
@@ -159,18 +142,6 @@
     </div>
   </div>
 </header>
-
-<section>
-  <div class="wrap narrow story">
-    <img src="/a-walk-in-the-park/img/icon.png" alt="Lem the pigeon">
-    <div>
-      <h2>Lem is a pigeon who has never seen the ocean.</h2>
-      <p>Nobody at the park has. There's only a postcard of it under the bench that says WISH YOU WERE HERE.</p>
-      <blockquote>"When you don't know, act as though."<cite>Grandma's advice for this</cite></blockquote>
-      <p>So Lem picks a morning and starts walking. Flying would simplify things. Lem doesn't fly.</p>
-    </div>
-  </div>
-</section>
 
 <section class="trailer">
   <div class="wrap narrow">
@@ -186,8 +157,8 @@
     <div class="lede">
       <div>
         <h2>How it plays</h2>
-        <p>Lem walks straight ahead, turns around at walls and doesn't take directions. You place blocks on the board, press Play and watch what happens. Get Lem to the key, then to the lock.</p>
-        <p>If it goes wrong, your blocks return to where you placed them and you try something else. Nothing depends on timing or fast fingers, so take as long as you like.</p>
+        <p>Lem does one thing: walk forward, and turn around at walls. You never control Lem. You control the board. Place your blocks, press Play and the run plays out on its own. Get Lem to the key, then to the lock.</p>
+        <p>A failed run costs nothing. Your blocks snap back to where you put them, so you can change one thing and run it again. Nothing depends on timing or reflexes.</p>
       </div>
       <figure class="clip">
         <video class="js-clip" src="/a-walk-in-the-park/video/canyon.mp4" poster="/a-walk-in-the-park/video/canyon.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a level in The Canyon"></video>
@@ -214,50 +185,42 @@
       <div><b>Teleports</b><p>Work in pairs. Lem enters one and exits the other.</p></div>
       <div><b>Crumblers</b><p>Hold up until Lem steps off. Then they're gone.</p></div>
       <div><b>Movers</b><p>Give Lem a ride along their path. Next visit, they ride back.</p></div>
-      <div><b>Spikes</b><p>End the run if Lem gets on top. The sides are just a wall.</p></div>
+      <div><b>Spikes</b><p>Deadly from above. From the side, they're just a wall.</p></div>
       <div><b>Statues</b><p>Stay up until Lem steps on a button. Then every statue goes down.</p></div>
-      <div><b>Pushers</b><p>Get pushed one square at a time and drop off edges.</p></div>
+      <div><b>Pushers</b><p>Lem shoves them one square at a time. They drop off edges.</p></div>
     </div>
-    <p class="after">Each new block comes with a short tip the first time you meet it. After that, the blocks start doing jobs they don't look built for. The later levels are properly hard, and the answer usually rests on an idea you didn't try first.</p>
+    <p class="after">Each block gets a short tip the first time it shows up. Then the levels start using blocks for jobs they don't look built for. A crumbler is a bridge you can cross once. A statue is a wall you can switch off. The late levels are hard, and the answer is rarely the first idea you try.</p>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <h2>The walk</h2>
-    <p class="muted" style="margin-bottom:24px">80+ levels across 8 worlds, each with its own world and atmosphere.</p>
+    <h2>8 worlds</h2>
+    <p class="muted" style="margin-bottom:24px">80+ levels, from a park bench to the coast.</p>
     <div class="worlds">
-      <figure><img src="/a-walk-in-the-park/img/park.jpg" alt="Lem on a park path at sunset" loading="lazy"><figcaption><b>The Park</b>A pigeon. A postcard. A very long walk.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/picnic.jpg" alt="Lem at a picnic blanket with a puppy" loading="lazy"><figcaption><b>The Picnic</b>Lunch with strangers. Try to look invited.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/quarry.jpg" alt="Lem at the edge of a quarry lake" loading="lazy"><figcaption><b>The Quarry</b>Blue water. Entirely the wrong kind.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/factory.jpg" alt="Lem on a pipe overlooking a factory" loading="lazy"><figcaption><b>The Factory</b>A smiling cookie is not a guarantee.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/scrapyard.jpg" alt="Lem in a scrapyard at night" loading="lazy"><figcaption><b>The Scrapyard</b>Beware of dog. Trust the rat.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/canal.jpg" alt="Lem beside a canal with a heron" loading="lazy"><figcaption><b>The Canal</b>Someone knows the way. Ask.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/canyon.jpg" alt="Lem walking through a desert canyon" loading="lazy"><figcaption><b>The Canyon</b>Bring water. Lem didn't.</figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/coast.jpg" alt="Lem on a cliff above the ocean" loading="lazy"><figcaption><b>The Coast</b>The postcard left most of it out.</figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/park.jpg" alt="Lem on a park path at sunset" loading="lazy"><figcaption><b>The Park</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/picnic.jpg" alt="Lem at a picnic blanket with a puppy" loading="lazy"><figcaption><b>The Picnic</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/quarry.jpg" alt="Lem at the edge of a quarry lake" loading="lazy"><figcaption><b>The Quarry</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/factory.jpg" alt="Lem on a pipe overlooking a factory" loading="lazy"><figcaption><b>The Factory</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/scrapyard.jpg" alt="Lem in a scrapyard at night" loading="lazy"><figcaption><b>The Scrapyard</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/canal.jpg" alt="Lem beside a canal with a heron" loading="lazy"><figcaption><b>The Canal</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/canyon.jpg" alt="Lem walking through a desert canyon" loading="lazy"><figcaption><b>The Canyon</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/coast.jpg" alt="Lem on a cliff above the ocean" loading="lazy"><figcaption><b>The Coast</b></figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap narrow facts">
-    <div><b>8</b><span>worlds</span></div>
-    <div><b>80+</b><span>puzzles</span></div>
-    <div><b>0</b><span>ads, timers or tracking</span></div>
   </div>
 </section>
 
 <section class="made" style="padding-top:0">
   <div class="wrap narrow">
     <h2>How it was made</h2>
-    <p>A Walk in the Park was hand-made with AI. It was built by an engineer, but none of the code was written by hand. The game is assembled from component parts, like generic block types that inherit special abilities. AI played a large part in the music too; the melody, orchestration, and lyrics are all original.</p>
+    <p>A Walk in the Park was built by one engineer working with AI. None of the code was written by hand. Every block in the game starts as the same generic block and gets its abilities layered on top, which is why they combine so cleanly. The music was made with AI too, from an original melody, orchestration and lyrics.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Wish you were here</h2>
-    <p>80+ puzzles. No ads. No timers. No flying.</p>
+    <h2>Press Play</h2>
+    <p>80+ puzzles. No ads. No timers.</p>
     <div class="badges">
       <a class="badge js-store" href="https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757" aria-label="Download on the App Store">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
