@@ -16,7 +16,9 @@
 - You never control the main character. Lem the pigeon walks straight ahead and turns around at walls. You place blocks on the board, press Play and watch the run. Get Lem to the key, then to the lock.
 - Six block types: teleports, crumblers, movers, spikes, statues with buttons, and pushers.
 - 80+ levels across 8 worlds: The Park, The Picnic, The Quarry, The Factory, The Scrapyard, The Canal, The Canyon and The Coast.
-- Inspired by Lemmings. Made solo by Taylor Bayouth, with AI writing the code. Published by Bayouth Ventures, LLC.
+- The game came out of Taylor's love for Lemmings. Instead of a crew of lemmings with different abilities you combine to solve a puzzle, you get Lem, a pigeon who always walks in a straight line.
+- How it was made: Taylor first built it more than three years ago in Media Molecule's Dreams, a PlayStation game for making and sharing games, then tried to rebuild it in Unity several times and failed every time. AI tools made it possible to finish, using the research from those attempts. AI wrote the code; Taylor designed the puzzles, created the art (most of it by hand) and figured out the audio and music. The theme song is one Taylor wrote 20 years ago, remixed with AI.
+- Made solo by Taylor Bayouth. Published by Bayouth Ventures, LLC.
 - App Store: https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757
 - Trailer: https://www.youtube.com/watch?v=9hjNPFtCcoE
 - Press contact: hello@taylorbayouth.com
