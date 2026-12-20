@@ -1,0 +1,36 @@
+# Taylor Bayouth
+
+> Personal site of Taylor Bayouth, a product leader and engineer in Charleston, SC. Director of Product at Community.co since June 2026. Maker of A Walk in the Park, a puzzle game for iPhone and iPad, and Beatstack, screenwriting software for Mac.
+
+## Pages
+
+- [Home](https://www.taylorbayouth.com/): Taylor's projects, work history since 2000, book and contact details.
+- [A Walk in the Park](https://www.taylorbayouth.com/a-walk-in-the-park): The game's page, with the trailer, how it plays, the blocks, the 8 worlds and common questions.
+- [A Walk in the Park press kit](https://www.taylorbayouth.com/a-walk-in-the-park/press): Fact sheet, description, key art, logos and gameplay clips. Free to use in coverage.
+- [A Walk in the Park privacy policy](https://www.taylorbayouth.com/a-walk-in-the-park/privacy): The game collects no data.
+
+## A Walk in the Park: key facts
+
+- A puzzle game for iPhone and iPad (iOS or iPadOS 16 or later). Android is coming soon.
+- Released November 23, 2026. $2.99 on the US App Store, paid once. No ads, no in-app purchases, no tracking. Rated 4+.
+- You never control the main character. Lem the pigeon walks straight ahead and turns around at walls. You place blocks on the board, press Play and watch the run. Get Lem to the key, then to the lock.
+- Six block types: teleports, crumblers, movers, spikes, statues with buttons, and pushers.
+- 80+ levels across 8 worlds: The Park, The Picnic, The Quarry, The Factory, The Scrapyard, The Canal, The Canyon and The Coast.
+- Inspired by Lemmings. Made solo by Taylor Bayouth, with AI writing the code. Published by Bayouth Ventures, LLC.
+- App Store: https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757
+- Trailer: https://www.youtube.com/watch?v=9hjNPFtCcoE
+- Press contact: hello@taylorbayouth.com
+
+## Other projects
+
+- [Beatstack](https://beatstack.io/): Screenwriting software for Mac. Plan your story beat by beat and write with the outline beside you.
+- [Avery](https://textavery.com/): Tasks and reminders through plain conversation on WhatsApp and SMS.
+- [open-classify](https://github.com/taylorbayouth/open-classify): A pre-routing layer for AI products. Small classifiers decide whether a message gets routed, blocked or answered before it reaches the main model.
+- [browser-agent](https://github.com/Taylor-Bayouth/browser-agent): Browser control for LLM agents. Drives real Chrome over CDP and hands the model a compact text map instead of screenshots.
+- [How to Steal the Mona Lisa](https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077): Taylor's illustrated book, a step-by-step guide to seven of history's most priceless heists. Published by Penguin Random House.
+
+## Contact
+
+- Email: hello@taylorbayouth.com
+- LinkedIn: https://www.linkedin.com/in/taylorbayouth/
+- GitHub: https://github.com/taylorbayouth

@@ -1,0 +1,5 @@
+# Search engines, AI search tools and AI assistants are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.taylorbayouth.com/sitemap.xml
