@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Walk in the Park: a puzzle game for iPhone and iPad</title>
-<meta name="description" content="A puzzle game where you can't steer. Place blocks, press Play and watch Lem walk the path you built. 80+ puzzles across 8 worlds. No ads. No timers.">
+<meta name="description" content="Build a path for Lem the pigeon. Get the key, then reach the lock. 80+ puzzles across 8 worlds on iPhone and iPad. No ads. No timers.">
 <meta property="og:title" content="A Walk in the Park">
-<meta property="og:description" content="A puzzle game where you can't steer. Place blocks, press Play and watch Lem walk the path you built. 80+ puzzles. No ads. No timers.">
+<meta property="og:description" content="You can't steer the pigeon. You can only build the path. 80+ puzzles across 8 worlds. No ads. No timers.">
 <meta property="og:image" content="https://www.taylorbayouth.com/a-walk-in-the-park/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,71 +16,82 @@
 <link rel="preload" as="image" href="/a-walk-in-the-park/img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#fff8ee; --ink:#2a2140; --muted:#6c6280; --purple:#8f7bc8; --gold:#f4b928; --card:#ffffff; --line:rgba(60,40,110,.1); }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1a1626; --ink:#f4effa; --muted:#b2a8c6; --card:#241f33; --line:rgba(255,255,255,.08); } }
+  :root { --bg:#fff8ee; --ink:#2a2140; --muted:#6c6280; --purple:#735cb3; --gold:#f4b928; --card:#ffffff; --line:rgba(60,40,110,.1); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1626; --ink:#f4effa; --muted:#b2a8c6; --purple:#b8a5ed; --card:#241f33; --line:rgba(255,255,255,.08); } }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 Nunito, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   img, video { display:block; max-width:100%; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 min(5vw, 24px); }
   .narrow { max-width:720px; }
-  section { padding:88px 0; }
+  section { padding:clamp(48px, 6vw, 76px) 0; }
   h2 { font-size:clamp(28px, 4vw, 38px); font-weight:900; line-height:1.15; margin:0 0 18px; letter-spacing:-.01em; }
-  .eyebrow { font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--purple); margin:0 0 10px; }
-  p { margin:0 0 14px; }
+  p { margin:0 0 14px; text-wrap:pretty; }
+  p:last-child { margin-bottom:0; }
   .muted { color:var(--muted); }
 
   /* Store badges */
-  .badges { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; }
+  .badges { display:flex; flex-wrap:wrap; gap:clamp(8px, 2vw, 14px); align-items:center; justify-content:center; font-size:clamp(12px, 3.75vw, 18px); }
   .badge-play { display:inline-flex; transition:transform .15s ease; }
   .badge-play:hover { transform:translateY(-2px); }
-  .badge-play img { display:block; height:var(--badge-h, 59px); width:auto; }
-  .badge { display:inline-flex; align-items:center; gap:12px; background:#000; color:#fff; border:1.5px solid rgba(255,255,255,.85); border-radius:14px; padding:9px 22px 9px 16px; text-decoration:none; transition:transform .15s ease; }
+  .badge-play img { height:3.25em; width:auto; }
+  .badge { display:inline-flex; align-items:center; gap:.65em; background:#000; color:#fff; border:1.5px solid rgba(255,255,255,.85); border-radius:.7em; height:3.25em; padding:0 1.2em 0 .9em; text-decoration:none; transition:transform .15s ease; }
   .badge:hover { transform:translateY(-2px); }
-  .badge svg { width:30px; height:30px; fill:#fff; flex:none; }
+  .badge svg { width:1.65em; height:1.65em; fill:#fff; flex:none; }
   .badge span { display:flex; flex-direction:column; line-height:1.05; text-align:left; }
-  .badge small { font-size:12px; font-weight:600; letter-spacing:.02em; }
-  .badge b { font-size:24px; font-weight:600; letter-spacing:-.01em; font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .badge small { font-size:.67em; font-weight:600; letter-spacing:.02em; }
+  .badge b { font-size:1.33em; font-weight:600; letter-spacing:-.01em; font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
 
   /* Hero */
-  .hero { position:relative; min-height:min(92vh, 860px); display:flex; align-items:center; color:#fff; overflow:hidden;
-    background:#2a2140 url(/a-walk-in-the-park/img/hero.jpg) 30% center/cover no-repeat; }
-  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,12,40,0) 35%, rgba(20,12,40,.45) 100%); }
+  .hero { position:relative; min-height:min(88svh, 840px); display:flex; align-items:center; color:#fff;
+    background:#2a2140 url(/a-walk-in-the-park/img/hero.jpg) 35% center/cover no-repeat; }
+  .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 37%, rgba(28,17,49,.62) 72%, rgba(28,17,49,.5)); }
   .hero .back { position:absolute; top:20px; left:24px; z-index:2; font-size:14px; font-weight:600; text-decoration:none; opacity:.9; text-shadow:0 1px 6px rgba(0,0,0,.4); }
-  .hero .inner { position:relative; z-index:1; width:100%; max-width:1240px; margin:0 auto; padding:80px 24px; display:flex; justify-content:flex-end; }
-  .hero .copy { width:min(520px, 100%); text-align:center; }
-  .hero .logo { width:100%; margin:0 auto 22px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35)); }
-  .hero .tag { font-size:clamp(20px, 2.4vw, 26px); font-weight:800; line-height:1.3; margin:0 0 10px; text-shadow:0 2px 12px rgba(0,0,0,.45); }
-  .hero .sub { font-size:17px; font-weight:600; margin:0 0 28px; opacity:.95; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+  .hero .inner { position:relative; width:100%; max-width:1400px; margin:0 auto; padding:72px 5%; display:flex; justify-content:flex-end; }
+  .hero .copy { width:min(556px, 50%); text-align:center; text-shadow:0 2px 8px rgba(24,12,36,.45); }
+  .hero h1 { margin:0 0 24px; }
+  .hero .logo { width:100%; height:auto; filter:drop-shadow(0 5px 8px rgba(24,12,36,.25)); }
+  .hero .tag { font-size:clamp(22px, 2.3vw, 30px); font-weight:900; line-height:1.25; margin:0 0 12px; }
+  .hero .sub { font-size:18px; font-weight:600; margin:0 0 26px; }
 
   /* Trailer */
-  .trailer .frame { position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 18px 50px rgba(60,40,110,.25); }
-  .trailer iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .trailer { padding-top:clamp(32px, 3vw, 44px); }
+  .trailer h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-right:5%; margin-bottom:0; }
+  .trailer .lem { flex:none; width:clamp(44px, 6vw, 72px); height:auto; transform:scaleX(-1); }
+  .trailer .frame { position:relative; aspect-ratio:16/9; border-radius:18px; background:#000; box-shadow:0 14px 36px rgba(60,40,110,.2); }
+  .trailer iframe, .trailer .poster { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:inherit; }
+  .trailer .poster { display:grid; place-items:center; background:url(/a-walk-in-the-park/img/park.jpg) center/cover; }
+  .poster svg { width:clamp(52px, 10vw, 76px); border-radius:50%; background:#fff; fill:#2a2140; box-shadow:0 4px 18px rgba(42,33,64,.32); }
+  .poster:hover svg, .poster:focus-visible svg { background:var(--gold); }
 
   /* How it plays */
   .plays { position:relative; color:#f4effa; background:#1b2340 url(/a-walk-in-the-park/img/bg-quarry.jpg) center/cover no-repeat; }
   .plays::before { content:""; position:absolute; inset:0; background:rgba(16,20,44,.55); }
   .plays .wrap { position:relative; }
-  .plays .eyebrow { color:var(--gold); }
+  .plays h2 { display:flex; gap:18px; align-items:center; }
+  .goal { display:flex; gap:.22em; align-items:flex-end; font-size:clamp(26px, 8vw, 34px); }
+  .goal img { width:1em; height:auto; }
+  .goal::before { content:""; order:1; width:1em; margin-bottom:.45em; border-bottom:4px dotted var(--gold); }
+  .goal img:last-child { order:2; }
   .plays .lede { display:grid; grid-template-columns:1fr 1.25fr; gap:44px; align-items:center; }
   .plays p { color:#d3cde4; }
   .clip { margin:0; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45); aspect-ratio:1280/590; }
   .clip video { width:100%; height:100%; object-fit:cover; }
-  .clips { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; }
+  .clips { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:32px; }
   .clips figure { margin:0; }
-  .clips figcaption { margin-top:10px; font-size:15px; color:#b9b2cf; }
+  .clips figcaption { margin-top:10px; font-size:15px; color:#b9b2cf; text-wrap:pretty; }
 
   /* Blocks */
-  .cast { margin:6px 0 40px; border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(60,40,110,.15); }
-  .cast img { width:100%; }
+  .cast { display:grid; grid-template-columns:1fr 1.4fr; align-items:center; gap:32px; margin-bottom:28px; }
+  .cast img { width:100%; height:auto; }
   .blocks { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
-  .blocks div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 20px 18px; }
-  .blocks b { display:block; font-size:19px; font-weight:900; margin-bottom:4px; }
-  .blocks p { margin:0; font-size:16px; color:var(--muted); line-height:1.5; }
-  .after { margin-top:32px; color:var(--muted); }
+  .blocks article { display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(60,40,110,.05); }
+  .blocks img { width:58px; height:76px; object-fit:contain; flex:none; filter:drop-shadow(0 4px 3px rgba(42,33,64,.13)); }
+  .blocks h3 { font-size:19px; font-weight:900; line-height:1.25; margin:0 0 4px; }
+  .blocks p { font-size:16px; color:var(--muted); line-height:1.4; }
 
   /* Worlds */
   .worlds { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; counter-reset:w; }
@@ -94,28 +105,46 @@
   .made p { color:var(--muted); }
 
   /* Final CTA */
-  .cta { position:relative; text-align:center; padding:140px 0 130px; color:#2a2140; background:#cfe0f3 url(/a-walk-in-the-park/img/bg-coast.jpg) center/cover no-repeat; }
+  .cta { text-align:center; padding:112px 0; color:#2a2140; background:#cfe0f3 url(/a-walk-in-the-park/img/bg-coast.jpg) center/cover no-repeat; }
   .cta h2 { font-size:clamp(34px, 5.5vw, 56px); letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
-  .cta p { font-size:19px; font-weight:600; margin-bottom:30px; color:#4a4064; }
+  .cta p { font-size:19px; font-weight:600; margin-bottom:30px; color:#4a4064; text-wrap:balance; }
 
   footer { padding:40px 20px 56px; text-align:center; font-size:15px; color:var(--muted); }
   footer a { margin:0 10px; }
 
-  @media (max-width:900px) {
-    .plays .lede { grid-template-columns:1fr; }
-    .worlds { grid-template-columns:repeat(2, 1fr); }
+  @media (max-width:980px) {
     .blocks { grid-template-columns:repeat(2, 1fr); }
   }
+  @media (min-width:801px) and (orientation:landscape) {
+    .hero .badges { font-size:min(1.9vw, 18px); }
+  }
+  @media (max-width:900px) {
+    .plays .lede { grid-template-columns:1fr; gap:24px; }
+    .worlds figcaption { padding:10px 8px; }
+    .worlds b { font-size:clamp(14px, 4.2vw, 16px); }
+  }
+  @media (max-width:760px) {
+    .worlds { grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width:800px), (max-width:980px) and (orientation:portrait) {
+    .hero { --scene:clamp(max(320px, 43vw), 57svh, 620px); min-height:auto; background-position:26% top; background-size:auto var(--scene); }
+    .hero::before { background:linear-gradient(to bottom, transparent calc(var(--scene) * .56), #2a2140 var(--scene)); }
+    .hero .inner { padding:calc(var(--scene) * .8) 22px 48px; justify-content:center; }
+    .hero .copy { width:min(480px, 100%); }
+    .cast { grid-template-columns:1fr; gap:22px; }
+    .cast img { width:min(100%, 520px); margin:auto; }
+  }
   @media (max-width:640px) {
-    section { padding:60px 0; }
-    .hero { min-height:auto; background-position:28% top; background-size:auto 62vh; background-color:#2a2140; }
-    .hero::before { background:linear-gradient(to bottom, rgba(20,12,40,0) 30vh, #2a2140 62vh); }
-    .hero .inner { padding:44vh 22px 52px; justify-content:center; }
+    h2 { font-size:clamp(23px, 7vw, 28px); }
+    .hero h1 { margin-bottom:18px; }
+    .hero .tag { font-size:clamp(18px, 5.6vw, 24px); }
+    .hero .sub { font-size:16px; margin-bottom:20px; }
     .clips { grid-template-columns:1fr; }
-    .blocks { grid-template-columns:1fr; }
+    .blocks { grid-template-columns:1fr; gap:12px; }
+    .blocks article { padding:12px 16px; }
     .worlds { gap:12px; }
-    .worlds figcaption { padding:10px 12px 10px; font-size:14px; }
-    .cta { padding:96px 0 90px; }
+    .cta { padding:80px 0; }
+    .cta p { font-size:16px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .badge, .badge-play { transition:none; } }
 </style>
@@ -129,9 +158,9 @@
   <a class="back" href="/">&larr; taylorbayouth.com</a>
   <div class="inner">
     <div class="copy">
-      <img class="logo" src="/a-walk-in-the-park/img/logo.svg" alt="A Walk in the Park">
-      <p class="tag">You can't steer the pigeon.<br>You can only build the path.</p>
-      <p class="sub">Place blocks, press Play and watch the plan work, or not.<br>80+ puzzles. No ads. No timers.</p>
+      <h1><img class="logo" src="/a-walk-in-the-park/img/logo-outlined.svg" width="2640" height="517" alt="A Walk in the Park"></h1>
+      <p class="tag">You can’t steer the pigeon.<br>You can only build the path.</p>
+      <p class="sub">80+ puzzles. No ads. No timers.</p>
       <div class="badges">
         <a class="badge js-store" href="https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757" aria-label="Download on the App Store">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
@@ -143,11 +172,19 @@
   </div>
 </header>
 
+<main>
 <section class="trailer">
   <div class="wrap narrow">
-    <h2>Watch the trailer</h2>
+    <h2>Watch the trailer
+      <img class="lem" src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" alt="" width="872" height="1202">
+    </h2>
     <div class="frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/9hjNPFtCcoE?rel=0" title="A Walk in the Park (Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a class="poster" href="https://www.youtube.com/watch?v=9hjNPFtCcoE" aria-label="Play the trailer for A Walk in the Park">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg>
+      </a>
+      <template>
+        <iframe src="https://www.youtube-nocookie.com/embed/9hjNPFtCcoE?autoplay=1&amp;rel=0" title="A Walk in the Park (Trailer)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </template>
     </div>
   </div>
 </section>
@@ -156,9 +193,14 @@
   <div class="wrap">
     <div class="lede">
       <div>
-        <h2>How it plays</h2>
-        <p>Lem does one thing: walk forward, and turn around at walls. You never control Lem. You control the board. Place your blocks, press Play and the run plays out on its own. Get Lem to the key, then to the lock.</p>
-        <p>A failed run costs nothing. Your blocks snap back to where you put them, so you can change one thing and run it again. Nothing depends on timing or reflexes.</p>
+        <h2>How it plays
+          <span class="goal" aria-hidden="true">
+            <img src="/a-walk-in-the-park/img/blocks/key.svg" width="540" height="825" alt="" loading="lazy">
+            <img src="/a-walk-in-the-park/img/blocks/lock.svg" width="540" height="540" alt="" loading="lazy">
+          </span>
+        </h2>
+        <p>Lem walks straight ahead and turns around at walls. Drag blocks into place to lead Lem to the key, then the lock.</p>
+        <p>Press Play. If the path doesn’t work, your blocks snap back into place. Move one and try again.</p>
       </div>
       <figure class="clip">
         <video class="js-clip" src="/a-walk-in-the-park/video/canyon.mp4" poster="/a-walk-in-the-park/video/canyon.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a level in The Canyon"></video>
@@ -167,11 +209,11 @@
     <div class="clips">
       <figure>
         <div class="clip"><video class="js-clip" src="/a-walk-in-the-park/video/boss-1.mp4" poster="/a-walk-in-the-park/video/boss-1.jpg" muted loop playsinline preload="none" aria-label="Gameplay: a later level"></video></div>
-        <figcaption>Statues, buttons and a row of spikes.</figcaption>
+        <figcaption>One button lowers every statue.</figcaption>
       </figure>
       <figure>
         <div class="clip"><video class="js-clip" src="/a-walk-in-the-park/video/movers.mp4" poster="/a-walk-in-the-park/video/movers.jpg" muted loop playsinline preload="none" aria-label="Gameplay: a mover and a pair of teleports"></video></div>
-        <figcaption>A mover, a pair of teleports and a lock.</figcaption>
+        <figcaption>A lift to the key, a teleport back to the lock.</figcaption>
       </figure>
     </div>
   </div>
@@ -179,24 +221,46 @@
 
 <section>
   <div class="wrap">
-    <h2>The blocks</h2>
-    <div class="cast"><img src="/a-walk-in-the-park/img/cast.jpg" alt="Lem with a statue, a crumbler, a teleport, a lock and a mover" loading="lazy"></div>
-    <div class="blocks">
-      <div><b>Teleports</b><p>Work in pairs. Lem enters one and exits the other.</p></div>
-      <div><b>Crumblers</b><p>Hold up until Lem steps off. Then they're gone.</p></div>
-      <div><b>Movers</b><p>Give Lem a ride along their path. Next visit, they ride back.</p></div>
-      <div><b>Spikes</b><p>Deadly from above. From the side, they're just a wall.</p></div>
-      <div><b>Statues</b><p>Stay up until Lem steps on a button. Then every statue goes down.</p></div>
-      <div><b>Pushers</b><p>Lem shoves them one square at a time. They drop off edges.</p></div>
+    <div class="cast">
+      <div>
+        <h2>The blocks</h2>
+        <p class="muted">A mover can carry a pusher. A pusher can press a button. Down go the statues.</p>
+      </div>
+      <img src="/a-walk-in-the-park/img/friends.svg" width="3517" height="897" alt="Lem and the blocks out for a walk" loading="lazy">
     </div>
-    <p class="after">Each block gets a short tip the first time it shows up. Then the levels start using blocks for jobs they don't look built for. A crumbler is a bridge you can cross once. A statue is a wall you can switch off. The late levels are hard, and the answer is rarely the first idea you try.</p>
+    <div class="blocks">
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/teleport.svg" alt="" loading="lazy">
+        <div><h3>Teleports</h3><p>Lem steps on one and pops out of the other.</p></div>
+      </article>
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/crumbler.svg" alt="" loading="lazy">
+        <div><h3>Crumblers</h3><p>They fall apart as soon as Lem steps off.</p></div>
+      </article>
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/mover.svg" alt="" loading="lazy">
+        <div><h3>Movers</h3><p>Each ride takes Lem to the other end of the path.</p></div>
+      </article>
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/spikes.svg" alt="" loading="lazy">
+        <div><h3>Spikes</h3><p>Deadly on top. Just a wall from the side.</p></div>
+      </article>
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/statue.svg" alt="" loading="lazy">
+        <div><h3>Statues</h3><p>One press of a red button sinks them all.</p></div>
+      </article>
+      <article>
+        <img src="/a-walk-in-the-park/img/blocks/pusher.svg" alt="" loading="lazy">
+        <div><h3>Pushers</h3><p>A shove from Lem sends them sliding into gaps.</p></div>
+      </article>
+    </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
     <h2>8 worlds</h2>
-    <p class="muted" style="margin-bottom:24px">80+ levels, from a park bench to the coast.</p>
+    <p class="muted" style="margin-bottom:24px">80+ puzzles from the park to the coast.</p>
     <div class="worlds">
       <figure><img src="/a-walk-in-the-park/img/park.jpg" alt="Lem on a park path at sunset" loading="lazy"><figcaption><b>The Park</b></figcaption></figure>
       <figure><img src="/a-walk-in-the-park/img/picnic.jpg" alt="Lem at a picnic blanket with a puppy" loading="lazy"><figcaption><b>The Picnic</b></figcaption></figure>
@@ -213,14 +277,15 @@
 <section class="made" style="padding-top:0">
   <div class="wrap narrow">
     <h2>How it was made</h2>
-    <p>A Walk in the Park was built by one engineer working with AI. None of the code was written by hand. Every block in the game starts as the same generic block and gets its abilities layered on top, which is why they combine so cleanly. The music was made with AI too, from an original melody, orchestration and lyrics.</p>
+    <p>Every block starts with the same code. Give it a path and it’s a mover. Give it a partner and it’s a teleport.</p>
+    <p>I built the game solo. AI wrote all the code and helped me turn an original melody and lyrics into the soundtrack.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
     <h2>Press Play</h2>
-    <p>80+ puzzles. No ads. No timers.</p>
+    <p>Buy once. No ads or in-app purchases.</p>
     <div class="badges">
       <a class="badge js-store" href="https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757" aria-label="Download on the App Store">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
@@ -230,6 +295,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <a href="/a-walk-in-the-park/press">Press kit</a>
@@ -243,6 +310,15 @@
   var live = !/X{4,}/.test(window.APP_STORE_URL);
   document.querySelectorAll('.js-store').forEach(function (a) {
     if (live) { a.href = window.APP_STORE_URL; } else { a.removeAttribute('href'); a.style.cursor = 'default'; }
+  });
+
+  // Load the embedded player on demand. The poster links to YouTube without JS.
+  document.querySelector('.poster').addEventListener('click', function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var player = document.querySelector('.trailer template').content.firstElementChild;
+    this.replaceWith(player);
+    player.focus();
   });
 
   // Play clips only while on screen
