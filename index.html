@@ -127,6 +127,18 @@
   .video { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; border:1px solid var(--line); }
   .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .video-cap { margin:14px 0 0; color:var(--muted); font-size:15px; }
+  /* Lem, the pigeon from A Walk in the Park, walks the line under the hero and turns around at the walls, like in the game */
+  #featured { position:relative; }
+  .walk { --walk:46s; position:absolute; left:-4px; right:-4px; bottom:calc(100% + 1px); height:46px; overflow:hidden; pointer-events:none; }
+  .walk-run { position:absolute; left:4px; bottom:0; width:calc(100% - 38px); height:40px; animation:walk var(--walk) linear infinite; }
+  .lem { display:block; width:30px; height:40px; pointer-events:auto; }
+  .lem span { display:block; height:100%; animation:turn var(--walk) linear infinite; }
+  .lem img { width:100%; height:100%; transform-origin:50% 100%; animation:step .6s ease-in-out infinite; }
+  .walk-run:hover, .walk-run:hover *, .walk-run:focus-within, .walk-run:focus-within * { animation-play-state:paused; }
+  @keyframes walk { 0%, 2% { transform:translateX(0); } 48%, 52% { transform:translateX(100%); } 98%, 100% { transform:translateX(0); } }
+  @keyframes turn { 0%, 50% { transform:scaleX(1); } 50.1%, 100% { transform:scaleX(-1); } }
+  @keyframes step { 0%, 50%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-1.5px) rotate(-3deg); } 75% { transform:translateY(-1.5px) rotate(3deg); } }
+  @media (prefers-reduced-motion:reduce) { .walk * { animation:none !important; } }
   footer { padding:40px 0 56px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
   @media (max-width:600px) {
     nav .links { display:none; }
@@ -136,6 +148,7 @@
     .card.feature { grid-template-columns:72px 1fr; }
     .card.feature img { width:72px; height:72px; border-radius:16px; }
     .rows div { grid-template-columns:1fr; gap:0; }
+    .walk { --walk:24s; }
   }
 </style>
 </head>
@@ -161,6 +174,7 @@
 </div>
 
 <section id="featured">
+  <div class="walk"><div class="walk-run"><a class="lem" href="/a-walk-in-the-park" title="Lem, from A Walk in the Park" aria-label="Lem the pigeon, from A Walk in the Park"><span><img src="a-walk-in-the-park/img/lem.svg" alt="" width="30" height="40"></span></a></div></div>
   <h2>Featured</h2>
   <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/9hjNPFtCcoE?rel=0" title="A Walk in the Park (Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
