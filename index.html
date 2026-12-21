@@ -76,9 +76,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; }
+  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; --glass:rgb(255 255 255 / .72); --tint:rgb(24 24 27 / .06); }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; }
+    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; --glass:rgb(24 24 27 / .72); --tint:rgb(242 242 240 / .1); }
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -87,10 +87,16 @@
   a:hover { color:var(--accent); text-decoration-color:currentColor; }
   img { display:block; max-width:100%; }
   .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:28px 0; font-size:15px; }
-  nav .name { font-weight:600; text-decoration:none; }
-  nav .links a { margin-left:20px; color:var(--muted); text-decoration:none; }
-  nav .links a:hover { color:var(--ink); }
+  /* The nav floats over the page as a glass bar; a highlight slides to the section on screen (script at the end) */
+  nav { position:sticky; top:12px; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px; padding:5px 5px 5px 20px; font-size:15px; background:var(--glass); border:1px solid var(--line); border-radius:999px; box-shadow:0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -18px rgb(0 0 0 / .3); -webkit-backdrop-filter:saturate(1.6) blur(16px); backdrop-filter:saturate(1.6) blur(16px); }
+  nav .name { font-weight:600; text-decoration:none; white-space:nowrap; }
+  nav .links { position:relative; display:flex; }
+  nav .links a { position:relative; padding:6px 14px; border-radius:999px; color:var(--muted); text-decoration:none; transition:color .2s; }
+  nav .links a:hover, nav .links a[aria-current] { color:var(--ink); }
+  nav .ind { position:absolute; top:0; left:0; height:100%; border-radius:999px; background:var(--tint); opacity:0; transition:opacity .2s, transform .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1); }
+  nav .ind.on { opacity:1; }
+  section[id] { scroll-margin-top:64px; }
+  @media (prefers-reduced-motion:reduce) { nav .ind { transition:none; } }
   .hero { display:flex; gap:28px; align-items:center; padding:56px 0 64px; }
   .hero img { width:112px; height:112px; border-radius:50%; object-fit:cover; flex:none; filter:grayscale(1); }
   h1 { font-size:34px; line-height:1.2; font-weight:600; letter-spacing:-.02em; margin:0 0 12px; }
@@ -132,13 +138,20 @@
   .video-cap { margin:14px 0 0; color:var(--muted); font-size:15px; }
   footer { padding:40px 0 56px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
   @media (max-width:600px) {
-    nav .links { display:none; }
+    nav { padding-left:16px; font-size:14px; }
+    nav .links a { padding:6px 9px; }
     .hero { flex-direction:column; align-items:flex-start; padding:32px 0 48px; }
     h1 { font-size:28px; }
     .grid { grid-template-columns:1fr; }
     .card.feature { grid-template-columns:72px 1fr; }
     .card.feature img { width:72px; height:72px; border-radius:16px; }
     .rows div { grid-template-columns:1fr; gap:0; }
+  }
+  @media (max-width:370px) {
+    nav { padding-left:5px; }
+    nav .name { display:none; }
+    nav .links { flex:1; }
+    nav .links a { flex:1; text-align:center; }
   }
 </style>
 </head>
@@ -147,7 +160,7 @@
 
 <nav>
   <a class="name" href="/">Taylor Bayouth</a>
-  <div class="links"><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div class="links"><span class="ind" aria-hidden="true"></span><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
 </nav>
 
 <div class="hero">
@@ -276,5 +289,42 @@
 <footer>&copy; 2026 Taylor Bayouth</footer>
 
 </div>
+<script>
+// Slide the nav highlight to the linked section that crosses the upper third of the screen
+(() => {
+  const ind = document.querySelector('nav .ind');
+  const links = [...document.querySelectorAll('nav .links a')];
+  const sections = links.map(a => document.querySelector(a.hash));
+  let current = null, queued = false;
+  const show = a => {
+    if (a === current) return;
+    if (current) current.removeAttribute('aria-current');
+    if (a) {
+      const appearing = !current;
+      if (appearing) ind.style.transition = 'none';
+      ind.style.width = a.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      if (appearing) { void ind.offsetWidth; ind.style.transition = ''; }
+      a.setAttribute('aria-current', 'true');
+    }
+    ind.classList.toggle('on', !!a);
+    current = a;
+  };
+  const update = () => {
+    queued = false;
+    const line = innerHeight * .35;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    show(atEnd ? links[links.length - 1] : links.find((a, i) => {
+      const r = sections[i].getBoundingClientRect();
+      return r.top <= line && r.bottom > line;
+    }) || null);
+  };
+  const remeasure = () => { const a = current; current = null; show(a); };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', remeasure);
+  if (document.fonts) document.fonts.ready.then(remeasure);
+  update();
+})();
+</script>
 </body>
 </html>
