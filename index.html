@@ -38,7 +38,7 @@
       "name": "Taylor Bayouth: product leader and engineer",
       "isPartOf": { "@id": "https://www.taylorbayouth.com/#website" },
       "mainEntity": { "@id": "https://www.taylorbayouth.com/#person" },
-      "dateModified": "2026-12-20"
+      "dateModified": "2026-12-21"
     },
     {
       "@type": "Person",
@@ -103,7 +103,10 @@
   p { margin:0 0 12px; }
   .muted { color:var(--muted); }
   .now { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
-  .now .meta { font-size:14px; color:var(--muted); margin-bottom:10px; }
+  .now-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+  .now .meta { font-size:14px; color:var(--muted); }
+  .now p { margin:6px 0 0; }
+  .pubs { display:flex; flex-wrap:wrap; align-items:center; gap:14px 32px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; text-decoration:none; transition:border-color .15s, transform .15s; }
   .card:hover { color:inherit; border-color:var(--accent); transform:translateY(-2px); }
@@ -175,9 +178,16 @@
 <section>
   <h2>Now</h2>
   <div class="now">
-    <div class="meta">Since June 2026</div>
-    <h3>Director of Product, Community.co</h3>
-    <p class="muted" style="margin:10px 0 0">I run product and engineering.</p>
+    <div class="now-head">
+      <a href="https://www.community.co/"><picture><source srcset="img/community/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/logo.svg" alt="Community.co" width="145" height="30"></picture></a>
+      <span class="meta">Since June 2026</span>
+    </div>
+    <h3>Director of Product</h3>
+    <p class="muted">Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I run product and engineering, helping build out the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
+    <div class="pubs">
+      <picture><source srcset="img/community/forbes-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/forbes.svg" alt="Forbes" width="78" height="21"></picture>
+      <picture><source srcset="img/community/techcrunch-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/techcrunch.svg" alt="TechCrunch" width="140" height="15"></picture>
+    </div>
   </div>
 </section>
 
