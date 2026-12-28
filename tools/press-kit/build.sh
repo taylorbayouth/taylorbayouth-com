@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds the press kit fact sheet PDF from factsheet.html and swaps it into the press kit ZIP.
+# Rebuilds the press kit fact sheet PDF from factsheet.html and rebuilds the press kit ZIP.
 #
 #   tools/press-kit/build.sh
 #
@@ -22,7 +22,6 @@ if [ -z "$chrome" ]; then
   done
 fi
 [ -n "$chrome" ] || { echo "Chrome not found. Set CHROME=/path/to/chrome." >&2; exit 1; }
-[ -f "$zip" ] || { echo "Missing $zip" >&2; exit 1; }
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
@@ -39,10 +38,18 @@ if command -v pdfinfo >/dev/null 2>&1; then
   fi
 fi
 
-mkdir "$stage/$name"
-cp "$stage/out.pdf" "$stage/$name/$name.pdf"
 cp "$stage/out.pdf" "$pdf"
-(cd "$stage" && zip -X -q "$zip" "$name/$name.pdf")
+site=$(cd "$press/.." && pwd)
+kit="$stage/$name"
+mkdir "$kit" "$kit/story-art" "$kit/gameplay-clips"
+cp "$pdf" "$press/A-Walk-in-the-Park-Key-Art.jpg" "$press/A-Walk-in-the-Park-Logo.png" \
+  "$press/A-Walk-in-the-Park-Lem.png" "$press/A-Walk-in-the-Park-Lem-No-Key.png" "$kit/"
+cp "$site/img/logo.svg" "$kit/A-Walk-in-the-Park-Logo.svg"
+cp -R "$press/screenshots" "$press/backgrounds" "$press/blocks" "$kit/"
+for w in park picnic quarry factory scrapyard canal canyon coast; do cp "$site/img/$w.jpg" "$kit/story-art/"; done
+for c in rehearsal up-and-over lem-vs-cactus; do cp "$site/video/$c.mp4" "$kit/gameplay-clips/"; done
+rm -f "$zip"
+(cd "$stage" && zip -X -q -r "$zip" "$name" -x '*.DS_Store')
 
 echo "Updated:"
 echo "  $pdf"

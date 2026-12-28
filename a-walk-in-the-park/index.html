@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Walk in the Park: a puzzle game for iPhone and iPad</title>
-<meta name="description" content="Build a path for Lem the pigeon. Get the key, then reach the lock. 80+ puzzles across 8 worlds on iPhone and iPad. No ads. No timers.">
+<title>A Walk in the Park: a puzzle game for iPhone, iPad and Android</title>
+<meta name="description" content="Build a path for Lem the pigeon. Get the key, then reach the lock. 80+ puzzles across 8 worlds on iPhone, iPad and Android. No ads. No timers.">
 <link rel="canonical" href="https://www.taylorbayouth.com/a-walk-in-the-park">
 <meta property="og:title" content="A Walk in the Park">
 <meta property="og:description" content="You can't steer the pigeon. You can only build the path. 80+ puzzles across 8 worlds. No ads. No timers.">
@@ -25,18 +25,19 @@
       "@id": "https://www.taylorbayouth.com/a-walk-in-the-park#game",
       "name": "A Walk in the Park",
       "url": "https://www.taylorbayouth.com/a-walk-in-the-park",
-      "description": "A puzzle game for iPhone and iPad where you never control the main character. Lem the pigeon walks forward and turns around at walls. You place blocks on the board, press Play and the run plays out on its own. Get Lem to the key, then to the lock. 80+ puzzles across 8 worlds. No ads, no in-app purchases, no timers.",
+      "description": "A puzzle game for iPhone, iPad and Android where you never control the main character. Lem the pigeon walks forward and turns around at walls. You place blocks on the board, press Play and the run plays out on its own. Get Lem to the key, then to the lock. 80+ puzzles across 8 worlds. No ads, no in-app purchases, no timers.",
       "image": "https://www.taylorbayouth.com/a-walk-in-the-park/img/og.jpg",
       "screenshot": [
-        "https://www.taylorbayouth.com/a-walk-in-the-park/video/canyon.jpg",
-        "https://www.taylorbayouth.com/a-walk-in-the-park/video/boss-1.jpg",
-        "https://www.taylorbayouth.com/a-walk-in-the-park/video/movers.jpg"
+        "https://www.taylorbayouth.com/a-walk-in-the-park/press/screenshots/level-the-park.jpg",
+        "https://www.taylorbayouth.com/a-walk-in-the-park/press/screenshots/level-the-picnic.jpg",
+        "https://www.taylorbayouth.com/a-walk-in-the-park/press/screenshots/level-the-quarry.jpg",
+        "https://www.taylorbayouth.com/a-walk-in-the-park/press/screenshots/level-the-scrapyard.jpg"
       ],
       "genre": "Puzzle",
       "applicationCategory": "GameApplication",
       "applicationSubCategory": "Puzzle",
-      "operatingSystem": "iOS 16.0 or later, iPadOS 16.0 or later",
-      "gamePlatform": ["iPhone", "iPad"],
+      "operatingSystem": "iOS 16.0 or later, iPadOS 16.0 or later, Android",
+      "gamePlatform": ["iPhone", "iPad", "Android"],
       "playMode": "SinglePlayer",
       "inLanguage": "en",
       "contentRating": "4+",
@@ -45,14 +46,23 @@
       "author": { "@id": "https://www.taylorbayouth.com/#person" },
       "publisher": { "@type": "Organization", "name": "Bayouth Ventures, LLC" },
       "installUrl": "https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757",
-      "sameAs": ["https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757"],
-      "offers": {
-        "@type": "Offer",
-        "price": "2.99",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "url": "https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757"
-      },
+      "sameAs": ["https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757", "https://play.google.com/store/apps/details?id=com.taylorbayouth.awalkinthepark"],
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757"
+        },
+        {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://play.google.com/store/apps/details?id=com.taylorbayouth.awalkinthepark"
+        }
+      ],
       "trailer": {
         "@type": "VideoObject",
         "name": "A Walk in the Park (Trailer)",
@@ -74,7 +84,7 @@
       "@type": "WebPage",
       "@id": "https://www.taylorbayouth.com/a-walk-in-the-park",
       "url": "https://www.taylorbayouth.com/a-walk-in-the-park",
-      "name": "A Walk in the Park: a puzzle game for iPhone and iPad",
+      "name": "A Walk in the Park: a puzzle game for iPhone, iPad and Android",
       "isPartOf": { "@id": "https://www.taylorbayouth.com/#website" },
       "about": { "@id": "https://www.taylorbayouth.com/a-walk-in-the-park#game" },
       "primaryImageOfPage": "https://www.taylorbayouth.com/a-walk-in-the-park/img/og.jpg",
@@ -96,6 +106,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/a-walk-in-the-park/embed.css">
 <style>
   :root { --bg:#fff8ee; --ink:#2a2140; --muted:#6c6280; --purple:#735cb3; --gold:#f4b928; --card:#ffffff; --line:rgba(60,40,110,.1); }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1626; --ink:#f4effa; --muted:#b2a8c6; --purple:#b8a5ed; --card:#241f33; --line:rgba(255,255,255,.08); } }
@@ -140,11 +151,7 @@
   .trailer { padding-top:clamp(32px, 3vw, 44px); }
   .trailer h2 { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-right:5%; margin-bottom:0; }
   .trailer .lem { flex:none; width:clamp(44px, 6vw, 72px); height:auto; transform:scaleX(-1); }
-  .trailer .frame { position:relative; aspect-ratio:16/9; border-radius:18px; background:#000; box-shadow:0 14px 36px rgba(60,40,110,.2); }
-  .trailer iframe, .trailer .poster { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:inherit; }
-  .trailer .poster { display:grid; place-items:center; background:url(/a-walk-in-the-park/img/park.jpg) center/cover; }
-  .poster svg { width:clamp(52px, 10vw, 76px); border-radius:50%; background:#fff; fill:#2a2140; box-shadow:0 4px 18px rgba(42,33,64,.32); }
-  .poster:hover svg, .poster:focus-visible svg { background:var(--gold); }
+  .trailer .yt { box-shadow:0 14px 36px rgba(60,40,110,.2); }
 
   /* How it plays */
   .plays { position:relative; color:#f4effa; background:#1b2340 url(/a-walk-in-the-park/img/bg-quarry.jpg) center/cover no-repeat; }
@@ -157,8 +164,8 @@
   .goal img:last-child { order:2; }
   .plays .lede { display:grid; grid-template-columns:1fr 1.25fr; gap:44px; align-items:center; }
   .plays p { color:#d3cde4; }
-  .clip { margin:0; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 18px 50px rgba(0,0,0,.45); aspect-ratio:1280/590; }
-  .clip video { width:100%; height:100%; object-fit:cover; }
+  .plays .lede figure { margin:0; }
+  .plays .yt { box-shadow:0 18px 50px rgba(0,0,0,.45); }
   .clips { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:32px; }
   .clips figure { margin:0; }
   .clips figcaption { margin-top:10px; font-size:15px; color:#b9b2cf; text-wrap:pretty; }
@@ -179,6 +186,10 @@
   .worlds figcaption { padding:12px 16px 14px; font-size:15px; line-height:1.45; color:var(--muted); }
   .worlds b { color:var(--ink); display:block; font-size:17px; font-weight:900; }
   .worlds b::before { content:counter(w) ". "; color:var(--purple); }
+
+  /* Screenshots */
+  .screens { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+  .screens img { width:100%; height:auto; border-radius:16px; box-shadow:0 4px 16px rgba(60,40,110,.1); }
 
   /* Made */
   .made p { color:var(--muted); }
@@ -220,6 +231,7 @@
     .cast img { width:min(100%, 520px); margin:auto; }
   }
   @media (max-width:640px) {
+    .screens { grid-template-columns:1fr; gap:12px; }
     h2 { font-size:clamp(23px, 7vw, 28px); }
     .hero h1 { margin-bottom:18px; }
     .hero .tag { font-size:clamp(18px, 5.6vw, 24px); }
@@ -263,16 +275,9 @@
 <section class="trailer">
   <div class="wrap narrow">
     <h2>Watch the trailer
-      <img class="lem" src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" alt="" width="872" height="1202">
+      <img class="lem" src="/a-walk-in-the-park/img/lem.webp" alt="" width="220" height="303">
     </h2>
-    <div class="frame">
-      <a class="poster" href="https://www.youtube.com/watch?v=9hjNPFtCcoE" aria-label="Play the trailer for A Walk in the Park">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg>
-      </a>
-      <template>
-        <iframe src="https://www.youtube-nocookie.com/embed/9hjNPFtCcoE?autoplay=1&amp;rel=0&amp;controls=0" title="A Walk in the Park (Trailer)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </template>
-    </div>
+    <div class="yt" data-yt="9hjNPFtCcoE" data-title="the trailer for A Walk in the Park"><a href="https://www.youtube.com/watch?v=9hjNPFtCcoE" aria-label="Play: the trailer for A Walk in the Park"><img src="/a-walk-in-the-park/img/park.jpg" alt=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
   </div>
 </section>
 
@@ -289,18 +294,18 @@
         <p>Lem is a pigeon who always walks in a straight line. Hit a wall? Lem turns around. Drag blocks into place to lead Lem to the key, then the lock.</p>
         <p>Press Play and watch. If the path doesn’t work, your blocks snap back into place. Move one and try again.</p>
       </div>
-      <figure class="clip">
-        <video class="js-clip" src="/a-walk-in-the-park/video/canyon.mp4" poster="/a-walk-in-the-park/video/canyon.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a level in The Canyon"></video>
+      <figure>
+        <div class="yt clip" data-loop data-title="a level in The Park, solved with two pairs of teleports"><video src="/a-walk-in-the-park/video/rehearsal-loop.mp4" poster="/a-walk-in-the-park/video/rehearsal.jpg" muted loop playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=RmGHEbm40b0" aria-label="Play: a level in The Park, solved with two pairs of teleports"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
       </figure>
     </div>
     <div class="clips">
       <figure>
-        <div class="clip"><video class="js-clip" src="/a-walk-in-the-park/video/boss-1.mp4" poster="/a-walk-in-the-park/video/boss-1.jpg" muted loop playsinline preload="none" aria-label="Gameplay: a later level"></video></div>
+        <div class="yt clip" data-loop data-title="a level in The Canyon, where a button lowers a statue"><video src="/a-walk-in-the-park/video/lem-vs-cactus-loop.mp4" poster="/a-walk-in-the-park/video/lem-vs-cactus.jpg" muted loop playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=sqVYt8yX6e4" aria-label="Play: a level in The Canyon, where a button lowers a statue"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
         <figcaption>One button lowers every statue.</figcaption>
       </figure>
       <figure>
-        <div class="clip"><video class="js-clip" src="/a-walk-in-the-park/video/movers.mp4" poster="/a-walk-in-the-park/video/movers.jpg" muted loop playsinline preload="none" aria-label="Gameplay: a mover and a pair of teleports"></video></div>
-        <figcaption>A lift to the key, a teleport back to the lock.</figcaption>
+        <div class="yt clip" data-loop data-title="a level in The Canal, with a mover and a pair of teleports"><video src="/a-walk-in-the-park/video/up-and-over-loop.mp4" poster="/a-walk-in-the-park/video/up-and-over.jpg" muted loop playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds" aria-label="Play: a level in The Canal, with a mover and a pair of teleports"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <figcaption>A lift up, a drop to the key, a teleport back to the lock.</figcaption>
       </figure>
     </div>
   </div>
@@ -333,7 +338,7 @@
         <div><h3>Spikes</h3><p>Deadly on top. Just a wall from the side.</p></div>
       </article>
       <article>
-        <img src="/a-walk-in-the-park/img/blocks/statue.svg" alt="" loading="lazy">
+        <img src="/a-walk-in-the-park/img/blocks/statue.webp" alt="" loading="lazy">
         <div><h3>Statues</h3><p>One press of a red button sinks them all.</p></div>
       </article>
       <article>
@@ -349,14 +354,20 @@
     <h2>8 worlds</h2>
     <p class="muted" style="margin-bottom:24px">80+ puzzles from the park to the coast.</p>
     <div class="worlds">
-      <figure><img src="/a-walk-in-the-park/img/park.jpg" alt="Lem on a park path at sunset" loading="lazy"><figcaption><b>The Park</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/picnic.jpg" alt="Lem at a picnic blanket with a puppy" loading="lazy"><figcaption><b>The Picnic</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/quarry.jpg" alt="Lem at the edge of a quarry lake" loading="lazy"><figcaption><b>The Quarry</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/factory.jpg" alt="Lem on a pipe overlooking a factory" loading="lazy"><figcaption><b>The Factory</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/scrapyard.jpg" alt="Lem in a scrapyard at night" loading="lazy"><figcaption><b>The Scrapyard</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/canal.jpg" alt="Lem beside a canal with a heron" loading="lazy"><figcaption><b>The Canal</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/canyon.jpg" alt="Lem walking through a desert canyon" loading="lazy"><figcaption><b>The Canyon</b></figcaption></figure>
-      <figure><img src="/a-walk-in-the-park/img/coast.jpg" alt="Lem on a cliff above the ocean" loading="lazy"><figcaption><b>The Coast</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/park.jpg" alt="The Park background" loading="lazy"><figcaption><b>The Park</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/picnic.jpg" alt="The Picnic background" loading="lazy"><figcaption><b>The Picnic</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/quarry.jpg" alt="The Quarry background" loading="lazy"><figcaption><b>The Quarry</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/factory.jpg" alt="The Factory background" loading="lazy"><figcaption><b>The Factory</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/scrapyard.jpg" alt="The Scrapyard background" loading="lazy"><figcaption><b>The Scrapyard</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/canal.jpg" alt="The Canal background" loading="lazy"><figcaption><b>The Canal</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/canyon.jpg" alt="The Canyon background" loading="lazy"><figcaption><b>The Canyon</b></figcaption></figure>
+      <figure><img src="/a-walk-in-the-park/img/bg/coast.jpg" alt="The Coast background" loading="lazy"><figcaption><b>The Coast</b></figcaption></figure>
+    </div>
+    <div class="screens">
+      <img src="/a-walk-in-the-park/img/screens/map-the-park.jpg" width="1200" height="552" alt="The world map for The Park, with Lem standing on level 1" loading="lazy">
+      <img src="/a-walk-in-the-park/img/screens/level-the-picnic.jpg" width="1200" height="552" alt="A level in The Picnic with teleports, two locks and a floor of spikes" loading="lazy">
+      <img src="/a-walk-in-the-park/img/screens/level-the-quarry.jpg" width="1200" height="552" alt="A level in The Quarry with a mover, a key and a teleport" loading="lazy">
+      <img src="/a-walk-in-the-park/img/screens/level-the-scrapyard.jpg" width="1200" height="552" alt="A level in The Scrapyard with a mover path, teleports and a pusher" loading="lazy">
     </div>
   </div>
 </section>
@@ -367,11 +378,11 @@
     <div class="qa">
       <div>
         <h3>How much does it cost?</h3>
-        <p>$2.99 on the US App Store, paid once. No ads, no in-app purchases. Family Sharing covers up to six people.</p>
+        <p>$2.99 in the US on the App Store and Google Play, paid once. No ads, no in-app purchases. On the App Store, Family Sharing covers up to six people.</p>
       </div>
       <div>
         <h3>What can I play it on?</h3>
-        <p>iPhone and iPad, on iOS or iPadOS 16 or later. Android is coming soon.</p>
+        <p>iPhone and iPad, on iOS or iPadOS 16 or later. It’s also on Android, from <a href="https://play.google.com/store/apps/details?id=com.taylorbayouth.awalkinthepark">Google Play</a>.</p>
       </div>
       <div>
         <h3>Is it like Lemmings?</h3>
@@ -387,7 +398,7 @@
       </div>
       <div>
         <h3>Is it OK for kids?</h3>
-        <p>Yes. It’s rated 4+ on the App Store and collects no data: no accounts, ads, analytics or tracking.</p>
+        <p>Yes. It’s rated 4+ on the App Store and Everyone on Google Play. It collects no data: no accounts, ads, analytics or tracking.</p>
       </div>
     </div>
   </div>
@@ -431,30 +442,8 @@
   document.querySelectorAll('.js-store').forEach(function (a) {
     if (live) { a.href = window.APP_STORE_URL; } else { a.removeAttribute('href'); a.style.cursor = 'default'; }
   });
-
-  // Load the embedded player on demand. The poster links to YouTube without JS.
-  document.querySelector('.poster').addEventListener('click', function (event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    var player = document.querySelector('.trailer template').content.firstElementChild;
-    this.replaceWith(player);
-    player.focus();
-  });
-
-  // Play clips only while on screen
-  var clips = document.querySelectorAll('.js-clip');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !still) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); }
-      });
-    }, { threshold: 0.35 });
-    clips.forEach(function (v) { io.observe(v); });
-  } else {
-    clips.forEach(function (v) { v.controls = true; });
-  }
 </script>
+<script src="/a-walk-in-the-park/embed.js"></script>
 
 </body>
 </html>

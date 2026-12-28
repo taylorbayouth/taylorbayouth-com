@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Press kit: A Walk in the Park</title>
-<meta name="description" content="Press kit for A Walk in the Park, a puzzle game for iPhone and iPad: fact sheet, key art, logo, gameplay clips and contact.">
+<meta name="description" content="Press kit for A Walk in the Park, a puzzle game for iPhone, iPad and Android: fact sheet, key art, logo, screenshots, gameplay clips and contact.">
 <meta property="og:title" content="A Walk in the Park: press kit">
-<meta property="og:description" content="Fact sheet, key art, logo and gameplay clips for A Walk in the Park, a puzzle game for iPhone and iPad.">
+<meta property="og:description" content="Fact sheet, key art, logo, screenshots and gameplay clips for A Walk in the Park, a puzzle game for iPhone, iPad and Android.">
 <meta property="og:image" content="https://www.taylorbayouth.com/a-walk-in-the-park/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
@@ -41,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/a-walk-in-the-park/embed.css">
 <style>
   :root { --bg:#fff8ee; --ink:#2a2140; --muted:#6c6280; --purple:#8f7bc8; --gold:#f4b928; --card:#ffffff; --line:rgba(60,40,110,.1); --link:#5b45a8; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1626; --ink:#f4effa; --muted:#b2a8c6; --card:#241f33; --line:rgba(255,255,255,.08); --link:#c4b5f5; } }
@@ -83,8 +84,7 @@
   /* Clips and images */
   .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
   .grid figure { margin:0; }
-  .clip { border-radius:14px; overflow:hidden; background:#000; aspect-ratio:1280/590; }
-  .clip video { width:100%; height:100%; object-fit:cover; }
+  .grid .yt { border-radius:14px; }
   figcaption { margin-top:8px; font-size:15px; color:var(--muted); }
   .art { display:grid; grid-template-columns:2fr 1fr; gap:18px; align-items:stretch; }
   .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; }
@@ -95,6 +95,9 @@
   .worlds { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:18px; }
   .worlds a { display:block; border-radius:10px; overflow:hidden; }
   .worlds img { aspect-ratio:1200/552; object-fit:cover; width:100%; }
+
+  .tile.blocks { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:18px; margin-top:12px; }
+  .tile.blocks img { height:84px; width:auto; }
 
   .contact { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; }
   .contact div { display:grid; grid-template-columns:28% 1fr; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); font-size:16px; }
@@ -127,7 +130,7 @@
   <h1>A Walk in the Park</h1>
   <p class="tag">You can't steer the pigeon. You can only build the path.</p>
   <div class="downloads">
-    <a class="dl main" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.zip" download>Download everything <small>ZIP, 5 MB</small></a>
+    <a class="dl main" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.zip" download>Download everything <small>ZIP, 25 MB</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.pdf" download>Fact sheet <small>PDF</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Key-Art.jpg" download>Key art <small>JPG, 5244&times;2775</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" download>Logo <small>PNG</small></a>
@@ -141,7 +144,7 @@
 
 <section>
   <h2>Description</h2>
-  <p>A Walk in the Park is a puzzle game for iPhone and iPad where you never control the main character. Lem the pigeon does one thing: walk forward, and turn around at walls. You place blocks on the board, press Play and the run plays out on its own. Get Lem to the key, then to the lock. A failed run costs nothing: your blocks snap back to where you put them, so you can change one thing and try again. 80+ puzzles across 8 worlds. No ads, no in-app purchases, no tracking.</p>
+  <p>A Walk in the Park is a puzzle game for iPhone, iPad and Android where you never control the main character. Lem the pigeon does one thing: walk forward, and turn around at walls. You place blocks on the board, press Play and the run plays out on its own. Get Lem to the key, then to the lock. A failed run costs nothing: your blocks snap back to where you put them, so you can change one thing and try again. 80+ puzzles across 8 worlds. No ads, no in-app purchases, no tracking.</p>
 </section>
 
 <section>
@@ -152,15 +155,15 @@
     <div><b>Developer</b><span><a href="/">Taylor Bayouth</a> (solo)</span></div>
     <div><b>Genre</b><span>Puzzle</span></div>
     <div><b>Publisher</b><span>Bayouth Ventures, LLC</span></div>
-    <div><b>Age rating</b><span>4+</span></div>
-    <div><b>Platforms</b><span>iPhone, iPad (Android coming soon)</span></div>
+    <div><b>Age rating</b><span>4+ (App Store), Everyone (Google Play)</span></div>
+    <div><b>Platforms</b><span>iPhone, iPad, Android</span></div>
     <div><b>Language</b><span>English</span></div>
-    <div><b>Release date</b><span>November 23, 2026</span></div>
-    <div><b>Requires</b><span>iOS or iPadOS 16 or later</span></div>
-    <div><b>Price</b><span>$2.99 (US App Store)</span></div>
-    <div><b>Privacy</b><span>App Store label: Data Not Collected</span></div>
+    <div><b>Release date</b><span>November 23, 2026 (iOS)</span></div>
+    <div><b>Requires</b><span>iOS or iPadOS 16 or later, or Android</span></div>
+    <div><b>Price</b><span>$2.99 (US App Store and Google Play)</span></div>
+    <div><b>Privacy</b><span>No data collected (App Store and Google Play labels)</span></div>
     <div><b>Monetization</b><span>Paid up front. No ads, no in-app purchases</span></div>
-    <div><b>Family Sharing</b><span>Yes, up to six people</span></div>
+    <div><b>Family Sharing</b><span>Yes, up to six people (App Store)</span></div>
   </div>
 </section>
 
@@ -197,9 +200,28 @@
 <section>
   <h2>Gameplay clips</h2>
   <div class="grid">
-    <figure><div class="clip"><video src="/a-walk-in-the-park/video/canyon.mp4" poster="/a-walk-in-the-park/video/canyon.jpg" controls muted playsinline preload="none" aria-label="Gameplay: a level in The Canyon"></video></div><figcaption>A level in The Canyon. <a href="/a-walk-in-the-park/video/canyon.mp4" download>MP4</a></figcaption></figure>
-    <figure><div class="clip"><video src="/a-walk-in-the-park/video/boss-1.mp4" poster="/a-walk-in-the-park/video/boss-1.jpg" controls muted playsinline preload="none" aria-label="Gameplay: statues, buttons and spikes"></video></div><figcaption>Statues, buttons and a row of spikes. <a href="/a-walk-in-the-park/video/boss-1.mp4" download>MP4</a></figcaption></figure>
-    <figure><div class="clip"><video src="/a-walk-in-the-park/video/movers.mp4" poster="/a-walk-in-the-park/video/movers.jpg" controls muted playsinline preload="none" aria-label="Gameplay: a mover and a pair of teleports"></video></div><figcaption>A mover, a pair of teleports and a lock. <a href="/a-walk-in-the-park/video/movers.mp4" download>MP4</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Rehearsal, The Park. Two pairs of teleports"><video src="/a-walk-in-the-park/video/rehearsal.mp4" poster="/a-walk-in-the-park/video/rehearsal.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=RmGHEbm40b0" aria-label="Play: Rehearsal, The Park. Two pairs of teleports"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Rehearsal, The Park. Two pairs of teleports. <a href="/a-walk-in-the-park/video/rehearsal.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=RmGHEbm40b0">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Up and Over, The Canal. A mover, then a teleport"><video src="/a-walk-in-the-park/video/up-and-over.mp4" poster="/a-walk-in-the-park/video/up-and-over.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds" aria-label="Play: Up and Over, The Canal. A mover, then a teleport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Up and Over, The Canal. A mover, then a teleport. <a href="/a-walk-in-the-park/video/up-and-over.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Lem vs Cactus, The Canyon. A button sinks the statue"><video src="/a-walk-in-the-park/video/lem-vs-cactus.mp4" poster="/a-walk-in-the-park/video/lem-vs-cactus.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=sqVYt8yX6e4" aria-label="Play: Lem vs Cactus, The Canyon. A button sinks the statue"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Lem vs Cactus, The Canyon. A button sinks the statue. <a href="/a-walk-in-the-park/video/lem-vs-cactus.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=sqVYt8yX6e4">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Heavy Lifting, The Canal. A pusher drops onto a button"><video src="/a-walk-in-the-park/video/heavy-lifting.mp4" poster="/a-walk-in-the-park/video/heavy-lifting.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=N2oNbMG54ZY" aria-label="Play: Heavy Lifting, The Canal. A pusher drops onto a button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Heavy Lifting, The Canal. A pusher drops onto a button. <a href="/a-walk-in-the-park/video/heavy-lifting.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=N2oNbMG54ZY">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Used Cars, The Scrapyard. Placing five movers"><video src="/a-walk-in-the-park/video/used-cars.mp4" poster="/a-walk-in-the-park/video/used-cars.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=4zxpTjfCqOI" aria-label="Play: Used Cars, The Scrapyard. Placing five movers"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Used Cars, The Scrapyard. Placing five movers. <a href="/a-walk-in-the-park/video/used-cars.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=4zxpTjfCqOI">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Downstairs, The Park boss level. A run that doesn’t work"><video src="/a-walk-in-the-park/video/downstairs.mp4" poster="/a-walk-in-the-park/video/downstairs.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=d_2KexXDBoY" aria-label="Play: Downstairs, The Park boss level. A run that doesn’t work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Downstairs, The Park boss level. A run that doesn’t work. <a href="/a-walk-in-the-park/video/downstairs.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=d_2KexXDBoY">YouTube</a></figcaption></figure>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:16px">More clips in the <a href="https://www.youtube.com/playlist?list=PLbnSZEEMef2Y">YouTube playlist</a>.</p>
+</section>
+
+<section>
+  <h2>Screenshots</h2>
+  <p class="muted" style="font-size:16px">Taken on iPhone, 2868&times;1320 (click for the full image):</p>
+  <div class="worlds">
+    <a href="/a-walk-in-the-park/press/screenshots/title-screen.jpg"><img src="/a-walk-in-the-park/img/screens/title-screen.jpg" alt="Title screen" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/story-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/story-the-park.jpg" alt="Story card for The Park" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/map-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/map-the-park.jpg" alt="Map of The Park" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/map-the-canyon.jpg"><img src="/a-walk-in-the-park/img/screens/map-the-canyon.jpg" alt="Map of The Canyon" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/level-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-park.jpg" alt="A level in The Park" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/level-the-picnic.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-picnic.jpg" alt="A level in The Picnic" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/level-the-quarry.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-quarry.jpg" alt="A level in The Quarry" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/screenshots/level-the-scrapyard.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-scrapyard.jpg" alt="A level in The Scrapyard" loading="lazy"></a>
   </div>
 </section>
 
@@ -207,10 +229,10 @@
   <h2>Images</h2>
   <div class="art">
     <div class="tile wide"><img src="/a-walk-in-the-park/press/key-art-preview.jpg" alt="Key art" loading="lazy"><figcaption>Key art, 5244&times;2775. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Key-Art.jpg" download>JPG</a></figcaption></div>
-    <div class="tile"><img src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" alt="Lem the pigeon carrying a key" loading="lazy"><figcaption>Lem, transparent background. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" download>PNG</a></figcaption></div>
+    <div class="tile"><img src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" alt="Lem the pigeon carrying a key" loading="lazy"><figcaption>Lem, transparent background. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" download>PNG</a> &middot; <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem-No-Key.png" download>Without the key</a></figcaption></div>
   </div>
   <div class="tile logo"><img src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" alt="A Walk in the Park logo" loading="lazy"><figcaption>Logo, transparent background. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" download>PNG</a> &middot; <a href="/a-walk-in-the-park/img/logo.svg" download="A-Walk-in-the-Park-Logo.svg">SVG</a></figcaption></div>
-  <p class="muted" style="margin-top:18px;font-size:16px">World art, one image for each of the 8 worlds (click for the full image):</p>
+  <p class="muted" style="margin-top:18px;font-size:16px">Story art, one image for each of the 8 worlds (click for the full image):</p>
   <div class="worlds">
     <a href="/a-walk-in-the-park/img/park.jpg"><img src="/a-walk-in-the-park/img/park.jpg" alt="The Park" loading="lazy"></a>
     <a href="/a-walk-in-the-park/img/picnic.jpg"><img src="/a-walk-in-the-park/img/picnic.jpg" alt="The Picnic" loading="lazy"></a>
@@ -220,6 +242,30 @@
     <a href="/a-walk-in-the-park/img/canal.jpg"><img src="/a-walk-in-the-park/img/canal.jpg" alt="The Canal" loading="lazy"></a>
     <a href="/a-walk-in-the-park/img/canyon.jpg"><img src="/a-walk-in-the-park/img/canyon.jpg" alt="The Canyon" loading="lazy"></a>
     <a href="/a-walk-in-the-park/img/coast.jpg"><img src="/a-walk-in-the-park/img/coast.jpg" alt="The Coast" loading="lazy"></a>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:16px">Level backgrounds, one for each world plus the boss levels, 3840 pixels wide (click for the full image):</p>
+  <div class="worlds">
+    <a href="/a-walk-in-the-park/press/backgrounds/park.jpg"><img src="/a-walk-in-the-park/img/bg/park.jpg" alt="The Park background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/picnic.jpg"><img src="/a-walk-in-the-park/img/bg/picnic.jpg" alt="The Picnic background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/quarry.jpg"><img src="/a-walk-in-the-park/img/bg/quarry.jpg" alt="The Quarry background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/factory.jpg"><img src="/a-walk-in-the-park/img/bg/factory.jpg" alt="The Factory background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/scrapyard.jpg"><img src="/a-walk-in-the-park/img/bg/scrapyard.jpg" alt="The Scrapyard background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/canal.jpg"><img src="/a-walk-in-the-park/img/bg/canal.jpg" alt="The Canal background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/canyon.jpg"><img src="/a-walk-in-the-park/img/bg/canyon.jpg" alt="The Canyon background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/coast.jpg"><img src="/a-walk-in-the-park/img/bg/coast.jpg" alt="The Coast background" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/backgrounds/boss.jpg"><img src="/a-walk-in-the-park/img/bg/boss.jpg" alt="Boss levels background" loading="lazy"></a>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:16px">Blocks, transparent background (click for the full image):</p>
+  <div class="tile blocks">
+    <a href="/a-walk-in-the-park/press/blocks/teleportA.png"><img src="/a-walk-in-the-park/press/blocks/teleportA.png" alt="Teleport" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/crumbler.png"><img src="/a-walk-in-the-park/press/blocks/crumbler.png" alt="Crumbler" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/mover.png"><img src="/a-walk-in-the-park/press/blocks/mover.png" alt="Mover" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/spikes.png"><img src="/a-walk-in-the-park/press/blocks/spikes.png" alt="Spikes" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/statue.png"><img src="/a-walk-in-the-park/press/blocks/statue.png" alt="Statue" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/button.png"><img src="/a-walk-in-the-park/press/blocks/button.png" alt="Button" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/pusher.png"><img src="/a-walk-in-the-park/press/blocks/pusher.png" alt="Pusher" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/key.png"><img src="/a-walk-in-the-park/press/blocks/key.png" alt="Key" loading="lazy"></a>
+    <a href="/a-walk-in-the-park/press/blocks/lock.png"><img src="/a-walk-in-the-park/press/blocks/lock.png" alt="Lock" loading="lazy"></a>
   </div>
 </section>
 
@@ -243,5 +289,6 @@
   <div style="margin-top:12px">&copy; 2026 Bayouth Ventures, LLC</div>
 </footer>
 
+<script src="/a-walk-in-the-park/embed.js"></script>
 </body>
 </html>
