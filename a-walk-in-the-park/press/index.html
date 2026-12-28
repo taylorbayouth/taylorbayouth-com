@@ -92,9 +92,9 @@
   .tile.wide img { max-height:none; border-radius:8px; }
   .tile.logo { margin-top:18px; }
   .tile.logo img { max-height:80px; }
-  .worlds { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:18px; }
-  .worlds a { display:block; border-radius:10px; overflow:hidden; }
-  .worlds img { aspect-ratio:1200/552; object-fit:cover; width:100%; }
+  .shots { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .shots a { display:block; border-radius:10px; overflow:hidden; }
+  .shots img { aspect-ratio:1200/552; object-fit:cover; width:100%; }
 
   .tile.blocks { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:18px; margin-top:12px; }
   .tile.blocks img { height:84px; width:auto; }
@@ -115,7 +115,7 @@
     .quotes { columns:1; }
     .grid { grid-template-columns:1fr; }
     .art { grid-template-columns:1fr; }
-    .worlds { grid-template-columns:repeat(2, 1fr); }
+    .shots { grid-template-columns:repeat(2, 1fr); }
     .contact div { grid-template-columns:1fr; gap:2px; }
   }
   @media (prefers-reduced-motion: reduce) { .dl:hover { transform:none; } }
@@ -130,7 +130,7 @@
   <h1>A Walk in the Park</h1>
   <p class="tag">You can't steer the pigeon. You can only build the path.</p>
   <div class="downloads">
-    <a class="dl main" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.zip" download>Download everything <small>ZIP, 25 MB</small></a>
+    <a class="dl main" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.zip" download>Download everything <small>ZIP, 24 MB</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Press-Kit.pdf" download>Fact sheet <small>PDF</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Key-Art.jpg" download>Key art <small>JPG, 5244&times;2775</small></a>
     <a class="dl" href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" download>Logo <small>PNG</small></a>
@@ -199,24 +199,12 @@
 
 <section>
   <h2>Gameplay clips</h2>
-  <p class="muted" style="font-size:16px">Runs: press Play and Lem walks.</p>
   <div class="grid">
-    <figure><div class="yt clip" data-title="Rehearsal, The Park. Two pairs of teleports"><video src="/a-walk-in-the-park/video/rehearsal.mp4" poster="/a-walk-in-the-park/video/rehearsal.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=RmGHEbm40b0" aria-label="Play: Rehearsal, The Park. Two pairs of teleports"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Rehearsal, The Park. Two pairs of teleports. <a href="/a-walk-in-the-park/video/rehearsal.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=RmGHEbm40b0">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Up and Over, The Canal. A mover, then a teleport"><video src="/a-walk-in-the-park/video/up-and-over.mp4" poster="/a-walk-in-the-park/video/up-and-over.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds" aria-label="Play: Up and Over, The Canal. A mover, then a teleport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Up and Over, The Canal. A mover, then a teleport. <a href="/a-walk-in-the-park/video/up-and-over.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds">YouTube</a></figcaption></figure>
     <figure><div class="yt clip" data-title="Lem vs Cactus, The Canyon. A button sinks the statue"><video src="/a-walk-in-the-park/video/lem-vs-cactus.mp4" poster="/a-walk-in-the-park/video/lem-vs-cactus.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=sqVYt8yX6e4" aria-label="Play: Lem vs Cactus, The Canyon. A button sinks the statue"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Lem vs Cactus, The Canyon. A button sinks the statue. <a href="/a-walk-in-the-park/video/lem-vs-cactus.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=sqVYt8yX6e4">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Heavy Lifting, The Canal. A pusher drops onto a button"><video src="/a-walk-in-the-park/video/heavy-lifting.mp4" poster="/a-walk-in-the-park/video/heavy-lifting.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=N2oNbMG54ZY" aria-label="Play: Heavy Lifting, The Canal. A pusher drops onto a button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Heavy Lifting, The Canal. A pusher drops onto a button. <a href="/a-walk-in-the-park/video/heavy-lifting.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=N2oNbMG54ZY">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Downstairs, The Park boss level. A run that doesn’t work"><video src="/a-walk-in-the-park/video/downstairs.mp4" poster="/a-walk-in-the-park/video/downstairs.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=d_2KexXDBoY" aria-label="Play: Downstairs, The Park boss level. A run that doesn’t work"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Downstairs, The Park boss level. A run that doesn’t work. <a href="/a-walk-in-the-park/video/downstairs.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=d_2KexXDBoY">YouTube</a></figcaption></figure>
-  </div>
-  <p class="muted" style="margin-top:26px;font-size:16px">Setting up: placing the blocks before the run, one level from each world.</p>
-  <div class="grid">
-    <figure><div class="yt clip" data-title="Placing blocks in Scenic Route, The Park"><video src="/a-walk-in-the-park/video/scenic-route.mp4" poster="/a-walk-in-the-park/video/scenic-route.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=1EAKQiI9L58" aria-label="Play: Placing blocks in Scenic Route, The Park"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Scenic Route, The Park. <a href="/a-walk-in-the-park/video/scenic-route.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=1EAKQiI9L58">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Assembly Required, The Picnic"><video src="/a-walk-in-the-park/video/assembly-required.mp4" poster="/a-walk-in-the-park/video/assembly-required.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=46xPWZ8vV2U" aria-label="Play: Placing blocks in Assembly Required, The Picnic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Assembly Required, The Picnic. <a href="/a-walk-in-the-park/video/assembly-required.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=46xPWZ8vV2U">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Three Easy Payments, The Quarry"><video src="/a-walk-in-the-park/video/three-easy-payments.mp4" poster="/a-walk-in-the-park/video/three-easy-payments.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=HckdrBWWNOU" aria-label="Play: Placing blocks in Three Easy Payments, The Quarry"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Three Easy Payments, The Quarry. <a href="/a-walk-in-the-park/video/three-easy-payments.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=HckdrBWWNOU">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Bring Your Own Statue, The Factory"><video src="/a-walk-in-the-park/video/bring-your-own-statue.mp4" poster="/a-walk-in-the-park/video/bring-your-own-statue.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=1mukScg1flE" aria-label="Play: Placing blocks in Bring Your Own Statue, The Factory"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Bring Your Own Statue, The Factory. <a href="/a-walk-in-the-park/video/bring-your-own-statue.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=1mukScg1flE">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Used Cars, The Scrapyard"><video src="/a-walk-in-the-park/video/used-cars.mp4" poster="/a-walk-in-the-park/video/used-cars.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=4zxpTjfCqOI" aria-label="Play: Placing blocks in Used Cars, The Scrapyard"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Used Cars, The Scrapyard. <a href="/a-walk-in-the-park/video/used-cars.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=4zxpTjfCqOI">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Car Ferry, The Canal"><video src="/a-walk-in-the-park/video/car-ferry.mp4" poster="/a-walk-in-the-park/video/car-ferry.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=oCy8o8oNcC4" aria-label="Play: Placing blocks in Car Ferry, The Canal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Car Ferry, The Canal. <a href="/a-walk-in-the-park/video/car-ferry.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=oCy8o8oNcC4">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in A Soft Landing, The Canyon"><video src="/a-walk-in-the-park/video/a-soft-landing.mp4" poster="/a-walk-in-the-park/video/a-soft-landing.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=RWzo_L518KE" aria-label="Play: Placing blocks in A Soft Landing, The Canyon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>A Soft Landing, The Canyon. <a href="/a-walk-in-the-park/video/a-soft-landing.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=RWzo_L518KE">YouTube</a></figcaption></figure>
-    <figure><div class="yt clip" data-title="Placing blocks in Still No Fish, The Coast"><video src="/a-walk-in-the-park/video/still-no-fish.mp4" poster="/a-walk-in-the-park/video/still-no-fish.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/playlist?list=PLbnSZEEMef2Y" aria-label="Play: Placing blocks in Still No Fish, The Coast"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Still No Fish, The Coast. <a href="/a-walk-in-the-park/video/still-no-fish.mp4" download>MP4</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Up and Over, The Canal. A mover, then a teleport"><video src="/a-walk-in-the-park/video/up-and-over.mp4" poster="/a-walk-in-the-park/video/up-and-over.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds" aria-label="Play: Up and Over, The Canal. A mover, then a teleport"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Up and Over, The Canal. A mover, then a teleport. <a href="/a-walk-in-the-park/video/up-and-over.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=ZOQ8qEYy-Ds">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Placing blocks in Assembly Required, The Picnic"><video src="/a-walk-in-the-park/video/assembly-required.mp4" poster="/a-walk-in-the-park/video/assembly-required.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=46xPWZ8vV2U" aria-label="Play: Placing blocks in Assembly Required, The Picnic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Setting up Assembly Required, The Picnic. <a href="/a-walk-in-the-park/video/assembly-required.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=46xPWZ8vV2U">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Placing blocks in Used Cars, The Scrapyard"><video src="/a-walk-in-the-park/video/used-cars.mp4" poster="/a-walk-in-the-park/video/used-cars.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=4zxpTjfCqOI" aria-label="Play: Placing blocks in Used Cars, The Scrapyard"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Setting up Used Cars, The Scrapyard. <a href="/a-walk-in-the-park/video/used-cars.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=4zxpTjfCqOI">YouTube</a></figcaption></figure>
+    <figure><div class="yt clip" data-title="Placing blocks in Car Ferry, The Canal"><video src="/a-walk-in-the-park/video/car-ferry.mp4" poster="/a-walk-in-the-park/video/car-ferry.jpg" playsinline preload="none"></video><a href="https://www.youtube.com/watch?v=oCy8o8oNcC4" aria-label="Play: Placing blocks in Car Ferry, The Canal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div><figcaption>Setting up Car Ferry, The Canal. <a href="/a-walk-in-the-park/video/car-ferry.mp4" download>MP4</a> &middot; <a href="https://www.youtube.com/watch?v=oCy8o8oNcC4">YouTube</a></figcaption></figure>
   </div>
   <p class="muted" style="margin-top:18px;font-size:16px">More clips in the <a href="https://www.youtube.com/playlist?list=PLbnSZEEMef2Y">YouTube playlist</a>.</p>
 </section>
@@ -224,12 +212,9 @@
 <section>
   <h2>Screenshots</h2>
   <p class="muted" style="font-size:16px">Taken on iPhone, 2868&times;1320 (click for the full image):</p>
-  <div class="worlds">
+  <div class="shots">
     <a href="/a-walk-in-the-park/press/screenshots/title-screen.jpg"><img src="/a-walk-in-the-park/img/screens/title-screen.jpg" alt="Title screen" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/screenshots/story-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/story-the-park.jpg" alt="Story card for The Park" loading="lazy"></a>
     <a href="/a-walk-in-the-park/press/screenshots/map-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/map-the-park.jpg" alt="Map of The Park" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/screenshots/map-the-canyon.jpg"><img src="/a-walk-in-the-park/img/screens/map-the-canyon.jpg" alt="Map of The Canyon" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/screenshots/level-the-park.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-park.jpg" alt="A level in The Park" loading="lazy"></a>
     <a href="/a-walk-in-the-park/press/screenshots/level-the-picnic.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-picnic.jpg" alt="A level in The Picnic" loading="lazy"></a>
     <a href="/a-walk-in-the-park/press/screenshots/level-the-quarry.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-quarry.jpg" alt="A level in The Quarry" loading="lazy"></a>
     <a href="/a-walk-in-the-park/press/screenshots/level-the-scrapyard.jpg"><img src="/a-walk-in-the-park/img/screens/level-the-scrapyard.jpg" alt="A level in The Scrapyard" loading="lazy"></a>
@@ -243,29 +228,6 @@
     <div class="tile"><img src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" alt="Lem the pigeon carrying a key" loading="lazy"><figcaption>Lem, transparent background. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem.png" download>PNG</a> &middot; <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Lem-No-Key.png" download>Without the key</a></figcaption></div>
   </div>
   <div class="tile logo"><img src="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" alt="A Walk in the Park logo" loading="lazy"><figcaption>Logo, transparent background. <a href="/a-walk-in-the-park/press/A-Walk-in-the-Park-Logo.png" download>PNG</a> &middot; <a href="/a-walk-in-the-park/img/logo.svg" download="A-Walk-in-the-Park-Logo.svg">SVG</a></figcaption></div>
-  <p class="muted" style="margin-top:18px;font-size:16px">Story art, one image for each of the 8 worlds (click for the full image):</p>
-  <div class="worlds">
-    <a href="/a-walk-in-the-park/img/park.jpg"><img src="/a-walk-in-the-park/img/park.jpg" alt="The Park" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/picnic.jpg"><img src="/a-walk-in-the-park/img/picnic.jpg" alt="The Picnic" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/quarry.jpg"><img src="/a-walk-in-the-park/img/quarry.jpg" alt="The Quarry" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/factory.jpg"><img src="/a-walk-in-the-park/img/factory.jpg" alt="The Factory" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/scrapyard.jpg"><img src="/a-walk-in-the-park/img/scrapyard.jpg" alt="The Scrapyard" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/canal.jpg"><img src="/a-walk-in-the-park/img/canal.jpg" alt="The Canal" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/canyon.jpg"><img src="/a-walk-in-the-park/img/canyon.jpg" alt="The Canyon" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/img/coast.jpg"><img src="/a-walk-in-the-park/img/coast.jpg" alt="The Coast" loading="lazy"></a>
-  </div>
-  <p class="muted" style="margin-top:18px;font-size:16px">Level backgrounds, one for each world plus the boss levels, 3840 pixels wide (click for the full image):</p>
-  <div class="worlds">
-    <a href="/a-walk-in-the-park/press/backgrounds/park.jpg"><img src="/a-walk-in-the-park/img/bg/park.jpg" alt="The Park background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/picnic.jpg"><img src="/a-walk-in-the-park/img/bg/picnic.jpg" alt="The Picnic background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/quarry.jpg"><img src="/a-walk-in-the-park/img/bg/quarry.jpg" alt="The Quarry background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/factory.jpg"><img src="/a-walk-in-the-park/img/bg/factory.jpg" alt="The Factory background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/scrapyard.jpg"><img src="/a-walk-in-the-park/img/bg/scrapyard.jpg" alt="The Scrapyard background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/canal.jpg"><img src="/a-walk-in-the-park/img/bg/canal.jpg" alt="The Canal background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/canyon.jpg"><img src="/a-walk-in-the-park/img/bg/canyon.jpg" alt="The Canyon background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/coast.jpg"><img src="/a-walk-in-the-park/img/bg/coast.jpg" alt="The Coast background" loading="lazy"></a>
-    <a href="/a-walk-in-the-park/press/backgrounds/boss.jpg"><img src="/a-walk-in-the-park/img/bg/boss.jpg" alt="Boss levels background" loading="lazy"></a>
-  </div>
   <p class="muted" style="margin-top:18px;font-size:16px">Blocks, transparent background (click for the full image):</p>
   <div class="tile blocks">
     <a href="/a-walk-in-the-park/press/blocks/teleportA.png"><img src="/a-walk-in-the-park/press/blocks/teleportA.png" alt="Teleport" loading="lazy"></a>

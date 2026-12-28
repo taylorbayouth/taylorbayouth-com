@@ -41,13 +41,12 @@ fi
 cp "$stage/out.pdf" "$pdf"
 site=$(cd "$press/.." && pwd)
 kit="$stage/$name"
-mkdir "$kit" "$kit/story-art" "$kit/gameplay-clips"
+mkdir "$kit" "$kit/gameplay-clips"
 cp "$pdf" "$press/A-Walk-in-the-Park-Key-Art.jpg" "$press/A-Walk-in-the-Park-Logo.png" \
   "$press/A-Walk-in-the-Park-Lem.png" "$press/A-Walk-in-the-Park-Lem-No-Key.png" "$kit/"
 cp "$site/img/logo.svg" "$kit/A-Walk-in-the-Park-Logo.svg"
-cp -R "$press/screenshots" "$press/backgrounds" "$press/blocks" "$kit/"
-for w in park picnic quarry factory scrapyard canal canyon coast; do cp "$site/img/$w.jpg" "$kit/story-art/"; done
-for c in rehearsal up-and-over lem-vs-cactus; do cp "$site/video/$c.mp4" "$kit/gameplay-clips/"; done
+cp -R "$press/screenshots" "$press/blocks" "$kit/"
+for c in lem-vs-cactus up-and-over assembly-required used-cars car-ferry; do cp "$site/video/$c.mp4" "$kit/gameplay-clips/"; done
 rm -f "$zip"
 (cd "$stage" && zip -X -q -r "$zip" "$name" -x '*.DS_Store')
 
