@@ -1,12 +1,12 @@
 // Videos with no player controls. A click (or Enter / Space) plays and pauses.
 //
 //   Trailer:  <div class="yt" data-title="..." data-yt="VIDEO_ID"> <a href="YouTube link">poster</a> </div>
-//   Clip:     <div class="yt clip" data-title="..."> <video></video> <a href="YouTube link">icon</a> </div>
+//   Clip:     <div class="yt clip" data-title="..."> <video></video> <a href="YouTube link or the MP4">icon</a> </div>
 //             data-loop: silent, plays while it's on screen, loops.
 //
 // Short clips are our own MP4s because YouTube shows its title, logo and "More videos" for
 // about 3 seconds at the start of every play and every loop, whatever the settings.
-// Without JavaScript each one is a plain link to YouTube.
+// Without JavaScript each one is a plain link.
 (function () {
   var HOST = 'https://www.youtube-nocookie.com';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

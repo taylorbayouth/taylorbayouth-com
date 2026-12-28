@@ -175,63 +175,12 @@
   .cast img { width:100%; height:auto; }
   .blocks { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
   .blocks article { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(60,40,110,.1); }
-  .blocks .text { padding:16px 20px 20px; }
+  .blocks .yt.clip { aspect-ratio:16/9; border-radius:0; }
+  .blocks video { width:calc(100% + 1px); max-width:none; height:calc(100% + 1px); } /* no dark hairline where the size rounds down */
+  .blocks .text { display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:start; padding:18px 20px 20px; }
+  .blocks .text img { width:44px; height:52px; object-fit:contain; }
   .blocks h3 { font-size:21px; font-weight:900; line-height:1.25; margin:0 0 4px; }
   .blocks p { font-size:16px; color:var(--muted); line-height:1.45; }
-
-  /* A small scene per block, laid out on the game's grid: 8 squares wide, --u is one square.
-     --x and --y place a piece, counted from the bottom left. */
-  .scene { container-type:inline-size; position:relative; aspect-ratio:8/4.6; overflow:hidden; background:#2a2140 center/cover; }
-  .scene > * { --u:12.5cqw; position:absolute; left:calc(var(--x, 0) * var(--u)); bottom:calc(var(--y, 0) * var(--u)); width:var(--u); height:var(--u); }
-  .scene .g { width:calc(var(--n, 1) * var(--u)); background:url(/a-walk-in-the-park/img/blocks/ground.webp) 0 0/var(--u) var(--u); filter:var(--tint, none); }
-  .scene img { max-width:none; }
-  .scene .lem { height:calc(1.2 * var(--u)); z-index:2; animation:6s linear infinite; }
-  .scene .lem img { height:100%; width:auto; margin:auto; transform-origin:50% 100%; animation:step .45s ease-in-out infinite alternate; }
-  .scene .b { animation:6s linear infinite; }
-  .scene.paused, .scene.paused * { animation-play-state:paused !important; }
-  @keyframes step { from { rotate:-4deg; } to { rotate:4deg; } }
-
-  .s-teleport .lem { animation-name:tp-lem; }
-  .s-teleport .b { animation-name:tp-pop; }
-  .s-teleport .b.out { animation-name:tp-pop2; }
-  @keyframes tp-lem { 0% { translate:0 0; scale:1; } 34% { translate:calc(2 * var(--u)) 0; scale:1; } 39% { translate:calc(2 * var(--u)) calc(.5 * var(--u)); scale:0; } 40% { translate:calc(5 * var(--u)) calc(-1.5 * var(--u)); scale:0; } 46% { translate:calc(5 * var(--u)) calc(-2 * var(--u)); scale:1; } 94%, 100% { translate:calc(8.2 * var(--u)) calc(-2 * var(--u)); scale:1; } }
-  @keyframes tp-pop { 0%, 34%, 42%, 100% { scale:1; } 38% { scale:1.12 .88; } }
-  @keyframes tp-pop2 { 0%, 40%, 50%, 100% { scale:1; } 45% { scale:.9 1.12; } }
-
-  .s-crumbler .lem { animation-name:walk-across; }
-  .s-crumbler .c { display:grid; grid-template-columns:1fr 1fr; }
-  .s-crumbler .c i { background:url(/a-walk-in-the-park/img/blocks/crumbler.svg) 0 0/200% 200%; animation:cr-a 6s ease-in infinite; }
-  .s-crumbler .c i:nth-child(2) { background-position:100% 0; --r:30deg; --dx:.2; }
-  .s-crumbler .c i:nth-child(3) { background-position:0 100%; --r:-50deg; --dx:-.3; }
-  .s-crumbler .c i:nth-child(4) { background-position:100% 100%; --r:60deg; --dx:.3; }
-  .s-crumbler .c.two i { animation-name:cr-b; }
-  @keyframes walk-across { 0% { translate:0 0; } 90%, 100% { translate:calc(8.2 * var(--u)) 0; } }
-  @keyframes cr-a { 0%, 42% { translate:0 0; rotate:0deg; opacity:1; } 54%, 96% { translate:calc(var(--dx, -.1) * var(--u)) calc(1.6 * var(--u)); rotate:var(--r, -25deg); opacity:0; } 97% { translate:0 0; rotate:0deg; opacity:0; } 100% { opacity:1; } }
-  @keyframes cr-b { 0%, 53% { translate:0 0; rotate:0deg; opacity:1; } 65%, 96% { translate:calc(var(--dx, -.1) * var(--u)) calc(1.6 * var(--u)); rotate:var(--r, -25deg); opacity:0; } 97% { translate:0 0; rotate:0deg; opacity:0; } 100% { opacity:1; } }
-
-  .s-mover .lem { animation-name:mv-lem; }
-  .s-mover .b { animation-name:mv-ride; }
-  .s-mover .path { left:calc(3.5 * var(--u) - 2px); bottom:calc(.5 * var(--u)); width:4px; height:calc(2 * var(--u)); border-radius:4px; background:#7cc4ff; }
-  .s-mover .path::before, .s-mover .path::after { content:""; position:absolute; left:-5px; width:14px; height:14px; border-radius:50%; background:#7cc4ff; }
-  .s-mover .path::before { top:-7px; } .s-mover .path::after { bottom:-7px; }
-  @keyframes mv-lem { 0% { translate:0 0; } 32% { translate:calc(3 * var(--u)) 0; } 56% { translate:calc(3 * var(--u)) calc(-2 * var(--u)); } 96%, 100% { translate:calc(8.2 * var(--u)) calc(-2 * var(--u)); } }
-  @keyframes mv-ride { 0%, 32% { translate:0 0; } 56%, 76% { translate:0 calc(-2 * var(--u)); } 100% { translate:0 0; } }
-
-  .s-spikes .lem { animation-name:sp-lem; }
-  @keyframes sp-lem { 0% { translate:0 0; scale:1 1; } 47% { translate:calc(3.2 * var(--u)) 0; scale:1 1; } 50% { translate:calc(3.2 * var(--u)) 0; scale:-1 1; } 97% { translate:0 0; scale:-1 1; } 100% { translate:0 0; scale:1 1; } }
-
-  .s-statue .lem { animation-name:walk-across; }
-  .s-statue .btn, .s-statue .btn-down { height:auto; }
-  .s-statue .btn { animation-name:st-up; } .s-statue .btn-down { opacity:0; animation-name:st-down; }
-  .s-statue .top { width:calc(.84 * var(--u)); margin-left:calc(.08 * var(--u)); animation-name:st-sink; }
-  .s-statue .base { z-index:1; }
-  @keyframes st-up { 0%, 21% { opacity:1; } 22%, 97% { opacity:0; } 98%, 100% { opacity:1; } }
-  @keyframes st-down { 0%, 21% { opacity:0; } 22%, 97% { opacity:1; } 98%, 100% { opacity:0; } }
-  @keyframes st-sink { 0%, 24% { translate:0 0; } 44%, 95% { translate:0 var(--u); } 100% { translate:0 0; } }
-
-  .s-pusher .lem { animation-name:walk-across; }
-  .s-pusher .b { animation-name:pu-slide; }
-  @keyframes pu-slide { 0%, 21% { translate:0 0; opacity:1; } 32% { translate:var(--u) 0; } 37%, 94% { translate:var(--u) var(--u); opacity:1; } 96% { translate:var(--u) var(--u); opacity:0; } 97% { translate:0 0; opacity:0; } 100% { translate:0 0; opacity:1; } }
 
   /* Made */
   .made p { color:var(--muted); }
@@ -356,28 +305,28 @@
     </div>
     <div class="blocks">
       <article>
-        <div class="scene s-teleport paused" style="background-image:url(/a-walk-in-the-park/img/bg/park.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:2"></i><img class="b" style="--x:2;--y:0" src="/a-walk-in-the-park/img/blocks/teleport-a.webp" alt=""><img class="b out" style="--x:5;--y:2" src="/a-walk-in-the-park/img/blocks/teleport-a.webp" alt=""><i class="g" style="--x:6;--y:2;--n:2"></i><span class="lem" style="--x:0;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Teleports</h3><p>They come in pairs. Step on one, pop out of the other.</p></div>
+        <div class="yt clip" data-loop data-title="Teleports, up close in the game"><video src="/a-walk-in-the-park/video/block-teleports.mp4" poster="/a-walk-in-the-park/video/block-teleports.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-teleports.mp4" aria-label="Play: Teleports, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/teleport.svg" width="540" height="540" alt="" loading="lazy"><div><h3>Teleports</h3><p>They come in pairs. Step on one, pop out of the other.</p></div></div>
       </article>
       <article>
-        <div class="scene s-crumbler paused" style="background-image:url(/a-walk-in-the-park/img/bg/quarry.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:3"></i><span class="c" style="--x:3;--y:0"><i></i><i></i><i></i><i></i></span><span class="c two" style="--x:4;--y:0"><i></i><i></i><i></i><i></i></span><i class="g" style="--x:5;--y:0;--n:3"></i><span class="lem" style="--x:-0.6;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Crumblers</h3><p>Good for one crossing. Once Lem steps off, they’re gone.</p></div>
+        <div class="yt clip" data-loop data-title="Crumblers, up close in the game"><video src="/a-walk-in-the-park/video/block-crumblers.mp4" poster="/a-walk-in-the-park/video/block-crumblers.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-crumblers.mp4" aria-label="Play: Crumblers, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/crumbler.svg" width="547" height="544" alt="" loading="lazy"><div><h3>Crumblers</h3><p>Good for one crossing. Once Lem steps off, they’re gone.</p></div></div>
       </article>
       <article>
-        <div class="scene s-mover paused" style="background-image:url(/a-walk-in-the-park/img/bg/canal.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:3"></i><i class="path"></i><img class="b" style="--x:3;--y:0" src="/a-walk-in-the-park/img/blocks/mover.svg" alt=""><i class="g" style="--x:4;--y:2;--n:4"></i><span class="lem" style="--x:0;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Movers</h3><p>Hop on for a ride. They carry Lem to the other end of the line.</p></div>
+        <div class="yt clip" data-loop data-title="Movers, up close in the game"><video src="/a-walk-in-the-park/video/block-movers.mp4" poster="/a-walk-in-the-park/video/block-movers.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-movers.mp4" aria-label="Play: Movers, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/mover.svg" width="540" height="540" alt="" loading="lazy"><div><h3>Movers</h3><p>Hop on for a ride. They carry Lem to the other end of the line.</p></div></div>
       </article>
       <article>
-        <div class="scene s-spikes paused" style="background-image:url(/a-walk-in-the-park/img/bg/boss.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:8"></i><img class="s" style="--x:5;--y:1" src="/a-walk-in-the-park/img/blocks/spikes.svg" alt=""><img class="s" style="--x:6;--y:1" src="/a-walk-in-the-park/img/blocks/spikes.svg" alt=""><img class="s" style="--x:7;--y:1" src="/a-walk-in-the-park/img/blocks/spikes.svg" alt=""><span class="lem" style="--x:0.8;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Spikes</h3><p>Never land on top. From the side they’re just a wall, so Lem turns around.</p></div>
+        <div class="yt clip" data-loop data-title="Spikes, up close in the game"><video src="/a-walk-in-the-park/video/block-spikes.mp4" poster="/a-walk-in-the-park/video/block-spikes.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-spikes.mp4" aria-label="Play: Spikes, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/spikes.svg" width="540" height="540" alt="" loading="lazy"><div><h3>Spikes</h3><p>Never land on top. From the side they’re just a wall, so Lem turns around.</p></div></div>
       </article>
       <article>
-        <div class="scene s-statue paused" style="background-image:url(/a-walk-in-the-park/img/bg/factory.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:2"></i><img class="b btn" style="--x:2;--y:0" src="/a-walk-in-the-park/img/blocks/button.webp" alt=""><img class="b btn-down" style="--x:2;--y:0" src="/a-walk-in-the-park/img/blocks/button-down.webp" alt=""><i class="g" style="--x:3;--y:0;--n:2"></i><img class="b top" style="--x:5;--y:1" src="/a-walk-in-the-park/img/blocks/statue-top.webp" alt=""><img class="base" style="--x:5;--y:0" src="/a-walk-in-the-park/img/blocks/statue-base.webp" alt=""><i class="g" style="--x:6;--y:0;--n:2"></i><span class="lem" style="--x:-0.4;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Statues</h3><p>A statue blocks the way. Step on the red button and every statue sinks.</p></div>
+        <div class="yt clip" data-loop data-title="Statues, up close in the game"><video src="/a-walk-in-the-park/video/block-statues.mp4" poster="/a-walk-in-the-park/video/block-statues.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-statues.mp4" aria-label="Play: Statues, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/statue.webp" width="240" height="487" alt="" loading="lazy"><div><h3>Statues</h3><p>A statue blocks the way. Step on the red button and every statue sinks.</p></div></div>
       </article>
       <article>
-        <div class="scene s-pusher paused" style="background-image:url(/a-walk-in-the-park/img/bg/canyon.jpg)" aria-hidden="true"><i class="g" style="--x:0;--y:0;--n:4"></i><i class="g" style="--x:5;--y:0;--n:3"></i><img class="b" style="--x:3;--y:1" src="/a-walk-in-the-park/img/blocks/pusher.svg" alt=""><span class="lem" style="--x:0.2;--y:1"><img src="/a-walk-in-the-park/img/blocks/lem.webp" alt=""></span></div>
-        <div class="text"><h3>Pushers</h3><p>Lem shoves them along. Drop one in a gap and walk right over.</p></div>
+        <div class="yt clip" data-loop data-title="Pushers, up close in the game"><video src="/a-walk-in-the-park/video/block-pushers.mp4" poster="/a-walk-in-the-park/video/block-pushers.jpg" muted loop playsinline preload="none"></video><a href="/a-walk-in-the-park/video/block-pushers.mp4" aria-label="Play: Pushers, up close in the game"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+        <div class="text"><img src="/a-walk-in-the-park/img/blocks/pusher.svg" width="540" height="540" alt="" loading="lazy"><div><h3>Pushers</h3><p>Lem shoves them along. Drop one in a gap and walk right over.</p></div></div>
       </article>
     </div>
   </div>
@@ -453,14 +402,6 @@
   document.querySelectorAll('.js-store').forEach(function (a) {
     if (live) { a.href = window.APP_STORE_URL; } else { a.removeAttribute('href'); a.style.cursor = 'default'; }
   });
-
-  // Block scenes run only while on screen
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.scene').forEach(function (s) { io.observe(s); });
-  }
 </script>
 <script src="/a-walk-in-the-park/embed.js"></script>
 
