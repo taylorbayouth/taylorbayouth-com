@@ -1,4 +1,5 @@
-// Videos with no player controls. A click (or Enter / Space) plays and pauses.
+// Videos with no player controls. A click (or Enter / Space) plays and pauses,
+// and starting one with sound pauses any other that is playing.
 //
 //   Trailer:  <div class="yt" data-title="..." data-yt="VIDEO_ID"> <a href="YouTube link">poster</a> </div>
 //   Clip:     <div class="yt clip" data-title="..."> <video></video> <a href="YouTube link or the MP4">icon</a> </div>
@@ -10,12 +11,18 @@
 (function () {
   var HOST = 'https://www.youtube-nocookie.com';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var withSound = []; // starting one of these pauses the others
 
   function setup(box, play, pause) {
     var link = box.querySelector('a');
+    var sound = !box.hasAttribute('data-loop');
+    if (sound) withSound.push({ box: box, pause: pause });
     function show(on) {
       box.classList.toggle('on', on);
       link.setAttribute('aria-label', (on ? 'Pause: ' : 'Play: ') + box.dataset.title);
+      if (on && sound) withSound.forEach(function (other) {
+        if (other.box !== box && other.box.classList.contains('on')) other.pause();
+      });
     }
     link.setAttribute('role', 'button');
     link.addEventListener('click', function (event) {

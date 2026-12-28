@@ -38,7 +38,7 @@
       "name": "Taylor Bayouth: product leader and engineer",
       "isPartOf": { "@id": "https://www.taylorbayouth.com/#website" },
       "mainEntity": { "@id": "https://www.taylorbayouth.com/#person" },
-      "dateModified": "2026-12-21"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "Person",
@@ -75,10 +75,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/a-walk-in-the-park/embed.css">
 <style>
-  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; --glass:rgb(255 255 255 / .72); --tint:rgb(24 24 27 / .06); }
+  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; --glass:rgb(255 255 255 / .72); --tint:rgb(24 24 27 / .06); --game:#ffeecb; --beat:#e4eaf2; --on-tint:#606066; --tile:#fff; --cco:rgb(111 54 246 / .09); --cco-line:rgb(111 54 246 / .34); }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; --glass:rgb(24 24 27 / .72); --tint:rgb(242 242 240 / .1); }
+    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; --glass:rgb(24 24 27 / .72); --tint:rgb(242 242 240 / .1); --game:#2a2340; --beat:#18212d; --on-tint:#9a9aa0; --tile:#ececea; --cco:rgb(111 54 246 / .26); --cco-line:rgb(140 96 255 / .5); }
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -88,7 +89,7 @@
   img { display:block; max-width:100%; }
   .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
   /* The nav floats over the page as a glass bar; a highlight slides to the section on screen (script at the end) */
-  nav { position:sticky; top:12px; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px; padding:5px 5px 5px 20px; font-size:15px; background:var(--glass); border:1px solid var(--line); border-radius:999px; box-shadow:0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -18px rgb(0 0 0 / .3); -webkit-backdrop-filter:saturate(1.6) blur(16px); backdrop-filter:saturate(1.6) blur(16px); }
+  nav { position:sticky; top:12px; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:8px; width:min(680px, 100% - 40px); margin:16px auto 0; padding:5px 5px 5px 20px; font-size:15px; background:var(--glass); border:1px solid var(--line); border-radius:999px; box-shadow:0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -18px rgb(0 0 0 / .3); -webkit-backdrop-filter:saturate(1.6) blur(16px); backdrop-filter:saturate(1.6) blur(16px); }
   nav .name { font-weight:600; text-decoration:none; white-space:nowrap; }
   nav .links { position:relative; display:flex; }
   nav .links a { position:relative; padding:6px 14px; border-radius:999px; color:var(--muted); text-decoration:none; transition:color .2s; }
@@ -97,7 +98,7 @@
   nav .ind.on { opacity:1; }
   section[id] { scroll-margin-top:64px; }
   @media (prefers-reduced-motion:reduce) { nav .ind { transition:none; } }
-  .hero { display:flex; gap:28px; align-items:center; padding:56px 0 64px; }
+  .hero { display:flex; gap:28px; align-items:center; padding:56px 20px 64px; }
   .hero img { width:112px; height:112px; border-radius:50%; object-fit:cover; flex:none; filter:grayscale(1); }
   h1 { font-size:34px; line-height:1.2; font-weight:600; letter-spacing:-.02em; margin:0 0 12px; }
   .hero p { margin:0; color:var(--muted); font-size:17px; }
@@ -108,22 +109,51 @@
   h3 { font-size:17px; font-weight:600; margin:0; }
   p { margin:0 0 12px; }
   .muted { color:var(--muted); }
-  .now { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
-  .now-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
-  .now .meta { font-size:14px; color:var(--muted); }
-  .now p { margin:6px 0 0; }
-  .pubs { display:flex; flex-wrap:wrap; align-items:center; gap:14px 32px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+  /* Featured: the game on one side, Beatstack on the other, edge to edge in their own colours */
+  .split { --muted:var(--on-tint); display:grid; grid-template-columns:1fr 1fr; padding:0; border:0; }
+  .half { display:flex; flex-direction:column; align-items:flex-start; padding:52px max(40px, 50vw - 560px) 60px 40px; background:var(--beat); }
+  .half:first-of-type { padding-left:max(40px, 50vw - 560px); padding-right:40px; background:var(--game); }
+  .half h2 { margin:0 0 18px; }
+  .half .id { display:flex; align-items:center; gap:16px; min-height:64px; margin-bottom:22px; }
+  .half .id > img { width:64px; height:64px; border-radius:15px; }
+  .half h3 { font-size:23px; line-height:1.25; letter-spacing:-.015em; }
+  .half h3 img { width:172px; height:32px; }
+  .half .id p { margin:3px 0 0; font-size:15px; line-height:1.4; }
+  .half .video { width:100%; }
+  .half > p { flex:1; margin:20px 0; font-size:17px; text-wrap:balance; }
+  .go { font-size:15px; font-weight:500; border-radius:999px; padding:9px 20px; text-decoration:none; background:var(--ink); color:var(--bg); transition:opacity .15s; }
+  .go:hover { color:var(--bg); opacity:.82; }
+  /* Work: the current job in a highlighted card, then every job before it beside its logo */
+  #work { border-top:0; padding-top:88px; }
+  .lead { font-size:27px; line-height:1.32; font-weight:600; letter-spacing:-.018em; margin:0 0 32px; text-wrap:balance; }
+  .now { background:linear-gradient(165deg, var(--cco), transparent 75%) var(--card); border:1px solid var(--cco-line); border-radius:18px; padding:28px 32px 30px; box-shadow:0 28px 56px -36px var(--cco-line); }
+  .now-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; font-size:14px; }
+  .live { display:inline-flex; align-items:center; gap:10px; font-weight:600; }
+  .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#2fbf83; box-shadow:0 0 0 4px rgb(47 191 131 / .2); }
+  .now h3 { font-size:24px; line-height:1.25; letter-spacing:-.018em; margin-top:22px; }
+  .now p { margin:8px 0 0; }
+  .pubs { display:flex; flex-wrap:wrap; align-items:center; gap:14px 32px; margin-top:24px; padding-top:22px; border-top:1px solid var(--cco-line); }
+  .jobs, .jobs ul { list-style:none; margin:0; padding:0; }
+  .jobs { margin-top:36px; }
+  .job { display:grid; grid-template-columns:148px 1fr; grid-template-rows:auto 1fr; column-gap:28px; padding:34px 0; border-bottom:1px solid var(--line); }
+  .job:last-child { border-bottom:0; padding-bottom:0; }
+  .tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:11px; height:92px; background:var(--tile); border:1px solid var(--line); border-radius:12px; }
+  .tile img { mix-blend-mode:multiply; }
+  .job > .tile { grid-row:1 / span 2; }
+  .job h3 { font-size:19px; line-height:1.3; letter-spacing:-.01em; }
+  .job .at { margin:3px 0 0; font-size:15px; color:var(--muted); }
+  .job .at b { font-weight:500; color:var(--ink); }
+  .job .did > p { margin:12px 0 0; color:var(--muted); text-wrap:pretty; }
+  .jobs .stats, .jobs .clients { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; margin-top:20px; }
+  .stats li, .clients li { font-size:14px; line-height:1.5; color:var(--muted); }
+  .stats b { display:block; font-size:28px; line-height:1.25; font-weight:600; letter-spacing:-.025em; color:var(--ink); white-space:nowrap; }
+  .clients .tile { height:68px; margin-bottom:10px; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; text-decoration:none; transition:border-color .15s, transform .15s; }
   .card:hover { color:inherit; border-color:var(--accent); transform:translateY(-2px); }
   .card .tag { font-size:12px; color:var(--muted); margin-bottom:8px; display:block; }
   .card p { color:var(--muted); font-size:15px; margin:8px 0 0; }
-  .card.feature { grid-column:1 / -1; display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:center; }
-  .card.feature img { width:96px; height:96px; border-radius:22px; }
-  .rows div { display:grid; grid-template-columns:110px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
-  .rows div:last-child { border-bottom:0; }
-  .rows .yr { color:var(--muted); font-size:14px; padding-top:2px; }
-  .rows p { margin:2px 0 0; color:var(--muted); font-size:15px; }
+  .card.wide { grid-column:1 / -1; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chips span { font-size:14px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:5px 12px; }
   .book { display:grid; grid-template-columns:120px 1fr; gap:22px; align-items:start; }
@@ -133,19 +163,29 @@
   .logo-title { display:flex; align-items:center; min-height:44px; }
   .logo-title img { height:24px; width:auto; }
   .logo-title img.avery { height:44px; }
-  .video { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; border:1px solid var(--line); }
-  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .video-cap { margin:14px 0 0; color:var(--muted); font-size:15px; }
+  .video, .video.clip { position:relative; aspect-ratio:16/9; border-radius:14px; border:1px solid var(--line); }
   footer { padding:40px 0 56px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+  @media (max-width:860px) {
+    .split { grid-template-columns:1fr; }
+    .half, .half:first-of-type { padding:40px max(20px, 50vw - 340px) 44px; }
+  }
   @media (max-width:600px) {
     nav { padding-left:16px; font-size:14px; }
     nav .links a { padding:6px 9px; }
-    .hero { flex-direction:column; align-items:flex-start; padding:32px 0 48px; }
+    .hero { flex-direction:column; align-items:flex-start; padding:32px 20px 48px; }
     h1 { font-size:28px; }
     .grid { grid-template-columns:1fr; }
-    .card.feature { grid-template-columns:72px 1fr; }
-    .card.feature img { width:72px; height:72px; border-radius:16px; }
-    .rows div { grid-template-columns:1fr; gap:0; }
+    #work { padding-top:64px; }
+    .lead { font-size:23px; }
+    .now { padding:22px 20px 24px; }
+    .job { grid-template-columns:112px 1fr; column-gap:16px; padding:28px 0; }
+    .job > .tile { grid-row:auto; height:76px; }
+    .job > .tile img { zoom:.82; }
+    .job header { align-self:center; }
+    .job h3 { font-size:18px; }
+    .job .did { grid-column:1 / -1; }
+    .jobs .stats, .jobs .clients { grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:18px 16px; }
+    .stats b { font-size:22px; }
   }
   @media (max-width:370px) {
     nav { padding-left:5px; }
@@ -156,14 +196,12 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <nav>
   <a class="name" href="/">Taylor Bayouth</a>
-  <div class="links"><span class="ind" aria-hidden="true"></span><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div class="links"><span class="ind" aria-hidden="true"></span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </nav>
 
-<div class="hero">
+<div class="wrap hero">
   <img src="img/headshot.jpg" alt="Taylor Bayouth">
   <div>
     <h1>Product leader and engineer.</h1>
@@ -176,51 +214,125 @@
   </div>
 </div>
 
-<section id="featured">
-  <h2>Featured</h2>
-  <div class="video">
-    <iframe src="https://www.youtube-nocookie.com/embed/NaQp8Q3sQfM?rel=0" title="A Walk in the Park (Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<section id="featured" class="split">
+  <div class="half">
+    <h2>Featured game</h2>
+    <div class="id">
+      <img src="a-walk-in-the-park/img/icon.png" alt="" width="64" height="64">
+      <div>
+        <h3>A Walk in the Park</h3>
+        <p class="muted">Out now on iPhone, iPad and Android</p>
+      </div>
+    </div>
+    <div class="video yt" data-yt="NaQp8Q3sQfM" data-title="the trailer for A Walk in the Park"><a href="https://www.youtube.com/watch?v=NaQp8Q3sQfM" aria-label="Play: the trailer for A Walk in the Park"><img src="/a-walk-in-the-park/img/park.jpg" alt=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+    <p>A puzzle game where you can't steer. Place blocks, press Play and watch a pigeon walk the path you built.</p>
+    <a class="go" href="/a-walk-in-the-park">See the game</a>
   </div>
-  <p class="video-cap">The trailer for <a href="/a-walk-in-the-park">A Walk in the Park</a>, my puzzle game where you build the path and the pigeon walks it. Out now on iPhone, iPad and Android.</p>
-  <div class="video" style="margin-top:36px">
-    <iframe src="https://www.youtube-nocookie.com/embed/pW95aEVd3NU?rel=0" title="Beatstack Full Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="half">
+    <h2>Featured app</h2>
+    <div class="id">
+      <div>
+        <h3><picture><source srcset="img/beatstack/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/beatstack/logo.svg" alt="Beatstack" width="172" height="32"></picture></h3>
+        <p class="muted">Screenwriting software for Mac</p>
+      </div>
+    </div>
+    <div class="video yt clip" data-title="the Beatstack demo"><video src="/img/beatstack/demo.mp4" poster="/img/beatstack/demo.jpg" playsinline preload="none"></video><a href="/img/beatstack/demo.mp4" aria-label="Play: the Beatstack demo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+    <p>Plan your story beat by beat and write with the outline beside you.</p>
+    <a class="go" href="https://beatstack.io/">See Beatstack</a>
   </div>
-  <p class="video-cap">A walkthrough of <a href="https://beatstack.io/">Beatstack</a>, my screenwriting app for Mac. Plan your story beat by beat and write with the outline beside you.</p>
 </section>
 
-<section>
-  <h2>Now</h2>
+<div class="wrap">
+
+<section id="work">
+  <h2>Work</h2>
+  <p class="lead">I lead product. I also happen to code, which means tighter scoping and faster shipping.</p>
   <div class="now">
-    <div class="now-head">
-      <a href="https://www.community.co/"><picture><source srcset="img/community/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/logo.svg" alt="Community.co" width="145" height="30"></picture></a>
-      <span class="meta">Since June 2026</span>
-    </div>
+    <div class="now-head"><span class="live">Where I work now</span><span class="muted">Since June 2026</span></div>
+    <a href="https://www.community.co/"><picture><source srcset="img/community/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/logo.svg" alt="Community.co" width="184" height="38"></picture></a>
     <h3>Director of Product</h3>
-    <p class="muted">Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I run product and engineering, helping build out the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
+    <p>Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I run product and engineering, helping build out the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
     <div class="pubs">
       <picture><source srcset="img/community/forbes-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/forbes.svg" alt="Forbes" width="78" height="21"></picture>
       <picture><source srcset="img/community/techcrunch-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/techcrunch.svg" alt="TechCrunch" width="140" height="15"></picture>
     </div>
   </div>
+
+  <ol class="jobs">
+    <li class="job">
+      <div class="tile"><img src="img/work/bayouth-media.webp" alt="" width="55" height="60" loading="lazy"></div>
+      <header><h3>Independent product leader</h3><p class="at"><b>Bayouth Media</b> &middot; 2019 – 2026</p></header>
+      <div class="did">
+        <p>My own practice, for startups and Fortune 500s. I ran the roadmap when a team needed direction and wrote code when it needed a force multiplier. Most clients asked me to go beyond the original scope. I was also Head of Product at LiftOff, a software agency, leading product for Skin Laundry, iPourIt and Bowie Barker.</p>
+        <ul class="clients">
+          <li><div class="tile"><img src="img/work/mattel.svg" alt="Mattel" width="48" height="48" loading="lazy"></div>Set product, email and commerce strategy for the Collector platform.</li>
+          <li><div class="tile"><img src="img/work/hawaiian-airlines.svg" alt="Hawaiian Airlines" width="60" height="52" loading="lazy"></div>Prototyped touchless seat-back entertainment for post-COVID travel.</li>
+          <li><div class="tile"><img src="img/work/mars.svg" alt="Mars" width="88" height="26" loading="lazy"></div>Led product and UX for Mars Petcare's booking management software.</li>
+          <li><div class="tile"><img src="img/work/composer.webp" alt="Composer" width="116" height="24" loading="lazy"></div>Built one of the first AI editorial platforms, tuned to each client's house style.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/resortpass.webp" alt="" width="112" height="46" loading="lazy"></div>
+      <header><h3>Co-founder and founding CPO</h3><p class="at"><b>ResortPass</b> &middot; 2017 – 2019</p></header>
+      <div class="did">
+        <p>Technical co-founder of the marketplace that gets locals into luxury hotels for the day. I owned product and engineering from day one, shipped the booking platform and the hotel partner portal, and hired and led the team.</p>
+        <ul class="stats">
+          <li><b>275%</b> permanent lift in bookings and revenue after v1 launched</li>
+          <li><b>$250 → $300</b> per cart, by selling groups one cabana instead of five day passes</li>
+        </ul>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/choice-maternity.webp" alt="" width="48" height="62" loading="lazy"></div>
+      <header><h3>Product Owner</h3><p class="at"><b>Choice Maternity</b> &middot; 2015 – 2017</p></header>
+      <div class="did">
+        <p>Launched a subscription fashion service for pregnant women at work. High-end maternity wear is expensive and only worn for a few months, so a subscription made the math work.</p>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/ziprecruiter.webp" alt="" width="124" height="28" loading="lazy"></div>
+      <header><h3>Director of Product Management</h3><p class="at"><b>ZipRecruiter</b> &middot; 2014 – 2015</p></header>
+      <div class="did">
+        <p>Launched ZipRecruiter's first iOS and Android apps, owning them from strategy through delivery, and shipped one-click apply.</p>
+        <ul class="stats">
+          <li><b>69%</b> lift in application rate from one-click apply</li>
+          <li><b>0 → 5%</b> of all job-seeker engagement on mobile, in under a year</li>
+        </ul>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/idealab.webp" alt="" width="113" height="30" loading="lazy"></div>
+      <header><h3>Product Owner, Punchcard</h3><p class="at"><b>Idealab</b> &middot; 2011 – 2014</p></header>
+      <div class="did">
+        <p>Headed product strategy and delivery for Punchcard, a loyalty app built at the Pasadena startup incubator: its mobile apps, the Punchcard for Business analytics platform, the website and the brand.</p>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/merchengines.webp" alt="" width="104" height="32" loading="lazy"><img src="img/work/deluxe.svg" alt="" width="89" height="17" loading="lazy"></div>
+      <header><h3>Senior engineer, then Product Owner</h3><p class="at"><b>MerchEngines, acquired by Deluxe</b> &middot; 2005 – 2011</p></header>
+      <div class="did">
+        <p>Designed and built MerchEngines' products, including Lead Alchemy, its lead capture and landing page suite. When Deluxe bought the company I moved into product and set the roadmap for its search marketing platforms.</p>
+        <ul class="stats">
+          <li><b>20+</b> people managed across engineering, product and QA</li>
+          <li><b>US 9,679,307</b> <a href="https://patents.google.com/patent/US9679307B2/en">patent</a> for a system I invented to run one ad campaign across several search engines</li>
+        </ul>
+      </div>
+    </li>
+    <li class="job">
+      <div class="tile"><img src="img/work/bigzoo.webp" alt="" width="94" height="34" loading="lazy"></div>
+      <header><h3>Full-stack engineer</h3><p class="at"><b>BigZoo Voice</b> &middot; 2000 – 2005</p></header>
+      <div class="did">
+        <p>Built web apps for a long-distance phone company and its sister brands. Shipped an AJAX single-page app before that was a thing.</p>
+      </div>
+    </li>
+  </ol>
 </section>
 
 <section id="projects">
-  <h2>Projects</h2>
+  <h2>More projects</h2>
   <div class="grid">
-    <a class="card feature" href="/a-walk-in-the-park">
-      <img src="a-walk-in-the-park/img/icon.png" alt="">
-      <div>
-        <span class="tag">iOS game</span>
-        <h3>A Walk in the Park</h3>
-        <p>A puzzle game where you can't steer. Place blocks, press Play and watch a pigeon walk the path you built.</p>
-      </div>
-    </a>
-    <a class="card" href="https://beatstack.io/">
-      <span class="tag">Mac app</span>
-      <h3 class="logo-title"><picture><source srcset="img/beatstack/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/beatstack/logo.svg" alt="Beatstack" width="129" height="24"></picture></h3>
-      <p>Screenwriting software. Plan your story beat by beat and write with the outline beside you.</p>
-    </a>
-    <a class="card" href="https://textavery.com/">
+    <a class="card wide" href="https://textavery.com/">
       <span class="tag">AI assistant</span>
       <h3 class="logo-title"><img class="avery" src="img/avery/logo.png" alt="Avery" width="61" height="44"></h3>
       <p>Tasks and reminders through plain conversation on WhatsApp. No app to install.</p>
@@ -235,19 +347,6 @@
       <h3>browser-agent</h3>
       <p>Browser control for LLM agents. Drives real Chrome over CDP and hands the model a compact text map instead of screenshots.</p>
     </a>
-  </div>
-</section>
-
-<section id="work">
-  <h2>Work</h2>
-  <div class="rows">
-    <div><span class="yr">2019 – 2026</span><span><h3>Bayouth Media</h3><p>Independent product and engineering work. Head of Product at LiftOff. Built Composer, one of the first AI editorial platforms. Engagements with Mattel, Hawaiian Airlines and Mars Petcare.</p></span></div>
-    <div><span class="yr">2017 – 2019</span><span><h3>ResortPass</h3><p>Co-founder and founding CPO. Built the booking platform and partner portal from day one. 275% lift in bookings after launch.</p></span></div>
-    <div><span class="yr">2015 – 2017</span><span><h3>Choice Maternity</h3><p>Product Owner. Launched a subscription fashion service for expecting mothers.</p></span></div>
-    <div><span class="yr">2014 – 2015</span><span><h3>ZipRecruiter</h3><p>Director of Product Management. Launched the first iOS and Android apps. Shipped one-click apply, lifting application rate 69%.</p></span></div>
-    <div><span class="yr">2011 – 2014</span><span><h3>Idealab</h3><p>Product Owner for Punchcard. Mobile apps, a B2B analytics platform and the brand.</p></span></div>
-    <div><span class="yr">2005 – 2011</span><span><h3>MerchEngines / Deluxe</h3><p>Engineer, then Product Owner after the acquisition. Co-inventor on a <a href="https://patents.justia.com/patent/20120278284">paid search patent</a>.</p></span></div>
-    <div><span class="yr">2000 – 2005</span><span><h3>BigZoo Voice</h3><p>Full-stack engineer. Shipped an AJAX single-page app before that was a thing.</p></span></div>
   </div>
 </section>
 
@@ -326,5 +425,6 @@
   update();
 })();
 </script>
+<script src="/a-walk-in-the-park/embed.js"></script>
 </body>
 </html>
