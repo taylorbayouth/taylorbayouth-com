@@ -148,7 +148,7 @@
   .callout { --tone:var(--cco); --tone-line:var(--cco-line); background:linear-gradient(165deg, var(--tone), transparent 75%) var(--card); border:1px solid var(--tone-line); border-radius:18px; padding:28px 32px 30px; box-shadow:0 28px 56px -36px var(--tone-line); }
   .callout.rp { --tone:var(--rp); --tone-line:var(--rp-line); margin-top:20px; }
   .callout-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; font-size:14px; }
-  .callout-head b { font-weight:600; }
+  .callout.rp .callout-head { align-items:flex-start; gap:8px; margin-bottom:0; white-space:nowrap; }
   .live { display:inline-flex; align-items:center; gap:10px; font-weight:600; }
   .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#2fbf83; box-shadow:0 0 0 4px rgb(47 191 131 / .2); }
   .callout h3 { font-size:24px; line-height:1.25; letter-spacing:-.018em; margin-top:22px; }
@@ -234,7 +234,7 @@
   <img src="img/headshot.jpg" alt="Taylor Bayouth">
   <div>
     <h1>Product leader and engineer.</h1>
-    <p>I'm Taylor Bayouth. 20+ years building software, from writing the code to shaping the product. These days most of what I build involves AI: products, agents, and the tooling around them. Based in Charleston, SC.</p>
+    <p>I'm Taylor Bayouth. I've spent 20+ years shipping software for startups and Fortune 500s. Lately I've been deep in AI: products, agents, and the tooling around them. Based in Charleston, SC.</p>
     <div class="pills">
       <a href="https://www.linkedin.com/in/taylorbayouth/" rel="me">LinkedIn</a>
       <a href="https://github.com/taylorbayouth" rel="me">GitHub</a>
@@ -254,7 +254,7 @@
       </div>
     </div>
     <div class="video yt" data-yt="NaQp8Q3sQfM" data-title="the trailer for A Walk in the Park"><a href="https://www.youtube.com/watch?v=NaQp8Q3sQfM" aria-label="Play: the trailer for A Walk in the Park"><img src="/a-walk-in-the-park/img/park.jpg" alt=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
-    <p>A puzzle game where you can't steer. Place blocks, press Play and watch a pigeon walk the path you built. No ads, no in-app purchases.</p>
+    <p>It's a puzzle game about Lem, a pigeon who always walks in a straight line. You place the blocks, press Play and watch. No ads, no in-app purchases.</p>
     <div class="buy">
       <a class="go" href="/a-walk-in-the-park">See the game</a>
       <span class="os"><svg viewBox="0 0 24 24" role="img" aria-label="iPhone and iPad"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Android"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg></span>
@@ -282,7 +282,7 @@
       <h2>Featured agent</h2>
       <h3><picture><source srcset="img/avery/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/avery/logo.svg" alt="Avery" width="166" height="48"></picture></h3>
       <p class="line">Avery has one job. She never forgets it.</p>
-      <p>The agent that doesn't try to do too much. She does reminders, plain and simple, right in WhatsApp. Never&nbsp;forget&nbsp;anything&nbsp;again.</p>
+      <p>Avery is the agent that doesn't try to do too much. She does reminders, plain and simple, right in WhatsApp. Never&nbsp;forget&nbsp;anything&nbsp;again.</p>
       <div class="buy">
         <a class="go" href="https://textavery.com/">See Avery</a>
         <span>$4.99/month <span class="muted">(cancel any time)</span></span>
@@ -298,7 +298,7 @@
   <h2>Work</h2>
   <p class="lead">I lead product. I also happen to code, which means tighter scoping and faster shipping.</p>
   <div class="callout">
-    <div class="callout-head"><span class="live">Where I work now</span><span class="muted">Since June 2026</span></div>
+    <div class="callout-head"><span class="live">Current role</span><span class="muted">Since June 2026</span></div>
     <a href="https://www.community.co/"><picture><source srcset="img/community/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/logo.svg" alt="Community.co" width="184" height="38"></picture></a>
     <h3>Director of Product</h3>
     <p>Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I work across product and engineering with the team building the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
@@ -308,10 +308,9 @@
     </div>
   </div>
   <div class="callout rp">
-    <div class="callout-head"><b>A company I helped start</b><span class="muted">2017 – 2019</span></div>
-    <a href="https://www.resortpass.com/"><img src="img/work/resortpass.webp" alt="ResortPass" width="150" height="62" loading="lazy"></a>
+    <div class="callout-head"><a href="https://www.resortpass.com/"><img src="img/work/resortpass.webp" alt="ResortPass" width="150" height="62" loading="lazy"></a><span class="muted">2017 – 2019</span></div>
     <h3>Co-founder and CPO</h3>
-    <p>ResortPass is the marketplace that gets locals into luxury hotels for the day. As technical co-founder I took on product and engineering from day one, then hired and led the team that shipped the booking platform and the hotel partner portal.</p>
+    <p>ResortPass is a marketplace that connects locals with luxury hotels for day passes, cabanas and spa visits. As technical co-founder I designed and shipped the booking platform and the hotel partner portal, and I recruited and led the engineering, product and QA teams.</p>
   </div>
 
   <ol class="jobs">
@@ -319,7 +318,7 @@
       <div class="tile"><img src="img/work/bayouth-media.webp" alt="" width="55" height="60" loading="lazy"></div>
       <header><h3>Independent product leader</h3><p class="at"><b>Bayouth Media</b> &middot; 2019 – 2026</p></header>
       <div class="did">
-        <p>My own practice, for startups and Fortune 500s. I ran the roadmap when a team needed direction and wrote code when it needed a force multiplier. Most clients asked me to go beyond the original scope. I was also Head of Product at LiftOff, a software agency, leading product for Skin Laundry, iPourIt and Bowie Barker.</p>
+        <p>I spent seven years consulting for startups and Fortune 500s. I ran the roadmap when a team needed direction and wrote code when it needed a force multiplier. Most clients asked me to go beyond the original scope. I was also Head of Product at LiftOff, a software agency, leading product for Skin Laundry, iPourIt and Bowie Barker.</p>
         <ul class="clients">
           <li><div class="tile"><img src="img/work/mattel.svg" alt="Mattel" width="48" height="48" loading="lazy"></div>Set product, email and commerce strategy for the Collector platform.</li>
           <li><div class="tile"><img src="img/work/hawaiian-airlines.svg" alt="Hawaiian Airlines" width="60" height="52" loading="lazy"></div>Prototyped touchless seat-back entertainment for post-COVID travel.</li>
@@ -368,7 +367,7 @@
       <div class="tile"><img src="img/work/bigzoo.webp" alt="" width="94" height="34" loading="lazy"></div>
       <header><h3>Full-stack engineer</h3><p class="at"><b>BigZoo Voice</b> &middot; 2000 – 2005</p></header>
       <div class="did">
-        <p>Built web apps for a long-distance phone company and its sister brands. Shipped an AJAX single-page app before that was a thing.</p>
+        <p>Built web apps for a long-distance phone company and its sister brands, including an AJAX single-page app that pre-dated Web 2.0.</p>
       </div>
     </li>
   </ol>
@@ -403,7 +402,7 @@
     <a href="https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077"><img src="img/book-cover.png" alt="Cover of How to Steal the Mona Lisa by Taylor Bayouth"></a>
     <div>
       <h3>How to Steal the Mona Lisa</h3>
-      <p class="muted" style="margin-top:8px">A step-by-step guide to seven of history's most priceless heists, from the Hope Diamond to the Crown Jewels. Illustrated, and published by Penguin Random House.</p>
+      <p class="muted" style="margin-top:8px">An illustrated, step-by-step guide to seven of history's most priceless heists, from the Hope Diamond to the Crown Jewels. Published by Penguin Random House.</p>
     </div>
   </div>
 </section>
