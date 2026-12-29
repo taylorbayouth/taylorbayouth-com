@@ -77,9 +77,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/a-walk-in-the-park/embed.css">
 <style>
-  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; --glass:rgb(255 255 255 / .72); --tint:rgb(24 24 27 / .06); --game:#ffeecb; --beat:#e4eaf2; --on-tint:#606066; --avery:#dcd4f7; --avery-ink:#1a1330; --avery-muted:#4d4566; --avery-grain:none; --tile:#fff; --cco:rgb(111 54 246 / .09); --cco-line:rgb(111 54 246 / .34); }
+  :root { --bg:#fbfbfa; --ink:#18181b; --muted:#6b6b70; --line:#e6e6e3; --card:#fff; --accent:#2f6fb5; --glass:rgb(255 255 255 / .72); --tint:rgb(24 24 27 / .06); --game:#ffeecb; --beat:#e4eaf2; --on-tint:#606066; --avery:#dcd4f7; --avery-ink:#1a1330; --avery-muted:#4d4566; --avery-grain:none; --tile:#fff; --cco:rgb(111 54 246 / .09); --cco-line:rgb(111 54 246 / .34); --rp:rgb(75 184 195 / .15); --rp-line:rgb(75 184 195 / .5); }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; --glass:rgb(24 24 27 / .72); --tint:rgb(242 242 240 / .1); --game:#2a2340; --beat:#18212d; --on-tint:#9a9aa0; --avery:#1a1330; --avery-ink:#dcd4f7; --avery-muted:#aaa2c6; --avery-grain:url(/img/avery/grain.svg); --tile:#ececea; --cco:rgb(111 54 246 / .26); --cco-line:rgb(140 96 255 / .5); }
+    :root { --bg:#111113; --ink:#f2f2f0; --muted:#9a9aa0; --line:#26262a; --card:#18181b; --accent:#7fb0ea; --glass:rgb(24 24 27 / .72); --tint:rgb(242 242 240 / .1); --game:#2a2340; --beat:#18212d; --on-tint:#9a9aa0; --avery:#1a1330; --avery-ink:#dcd4f7; --avery-muted:#aaa2c6; --avery-grain:url(/img/avery/grain.svg); --tile:#ececea; --cco:rgb(111 54 246 / .26); --cco-line:rgb(140 96 255 / .5); --rp:rgb(75 184 195 / .2); --rp-line:rgb(75 184 195 / .42); }
   }
   @font-face { font-family:Gabarito; src:url(/img/avery/gabarito.woff2) format('woff2'); font-weight:400 900; font-display:swap; }
   * { box-sizing:border-box; }
@@ -142,16 +142,19 @@
   .avery .go { display:inline-block; }
   .avery .hand { position:absolute; top:34px; left:calc(50% + clamp(28px, 50vw - 460px, 80px)); width:clamp(366px, 50vw - 120px, 420px); }
   .avery .hand img { width:100%; height:auto; }
-  /* Work: the current job in a highlighted card, then every job before it beside its logo */
+  /* Work: Community.co and ResortPass in highlighted cards, then every other job beside its logo */
   #work { border-top:0; padding-top:88px; }
   .lead { font-size:27px; line-height:1.32; font-weight:600; letter-spacing:-.018em; margin:0 0 32px; text-wrap:balance; }
-  .now { background:linear-gradient(165deg, var(--cco), transparent 75%) var(--card); border:1px solid var(--cco-line); border-radius:18px; padding:28px 32px 30px; box-shadow:0 28px 56px -36px var(--cco-line); }
-  .now-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; font-size:14px; }
+  .callout { --tone:var(--cco); --tone-line:var(--cco-line); background:linear-gradient(165deg, var(--tone), transparent 75%) var(--card); border:1px solid var(--tone-line); border-radius:18px; padding:28px 32px 30px; box-shadow:0 28px 56px -36px var(--tone-line); }
+  .callout.rp { --tone:var(--rp); --tone-line:var(--rp-line); margin-top:20px; }
+  .callout-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; font-size:14px; }
+  .callout-head b { font-weight:600; }
   .live { display:inline-flex; align-items:center; gap:10px; font-weight:600; }
   .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#2fbf83; box-shadow:0 0 0 4px rgb(47 191 131 / .2); }
-  .now h3 { font-size:24px; line-height:1.25; letter-spacing:-.018em; margin-top:22px; }
-  .now p { margin:8px 0 0; }
-  .pubs { display:flex; flex-wrap:wrap; align-items:center; gap:14px 32px; margin-top:24px; padding-top:22px; border-top:1px solid var(--cco-line); }
+  .callout h3 { font-size:24px; line-height:1.25; letter-spacing:-.018em; margin-top:22px; }
+  .callout p { margin:8px 0 0; }
+  .callout.rp p { text-wrap:pretty; }
+  .pubs { display:flex; flex-wrap:wrap; align-items:center; gap:14px 32px; margin-top:24px; padding-top:22px; border-top:1px solid var(--tone-line); }
   .jobs, .jobs ul { list-style:none; margin:0; padding:0; }
   .jobs { margin-top:36px; }
   .job { display:grid; grid-template-columns:148px 1fr; grid-template-rows:auto 1fr; column-gap:28px; padding:34px 0; border-bottom:1px solid var(--line); }
@@ -203,7 +206,7 @@
     .grid { grid-template-columns:1fr; }
     #work { padding-top:64px; }
     .lead { font-size:23px; }
-    .now { padding:22px 20px 24px; }
+    .callout { padding:22px 20px 24px; }
     .job { grid-template-columns:112px 1fr; column-gap:16px; padding:28px 0; }
     .job > .tile { grid-row:auto; height:76px; }
     .job > .tile img { zoom:.82; }
@@ -294,8 +297,8 @@
 <section id="work">
   <h2>Work</h2>
   <p class="lead">I lead product. I also happen to code, which means tighter scoping and faster shipping.</p>
-  <div class="now">
-    <div class="now-head"><span class="live">Where I work now</span><span class="muted">Since June 2026</span></div>
+  <div class="callout">
+    <div class="callout-head"><span class="live">Where I work now</span><span class="muted">Since June 2026</span></div>
     <a href="https://www.community.co/"><picture><source srcset="img/community/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/logo.svg" alt="Community.co" width="184" height="38"></picture></a>
     <h3>Director of Product</h3>
     <p>Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I work across product and engineering with the team building the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
@@ -303,6 +306,12 @@
       <picture><source srcset="img/community/forbes-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/forbes.svg" alt="Forbes" width="78" height="21"></picture>
       <picture><source srcset="img/community/techcrunch-dark.svg" media="(prefers-color-scheme: dark)"><img src="img/community/techcrunch.svg" alt="TechCrunch" width="140" height="15"></picture>
     </div>
+  </div>
+  <div class="callout rp">
+    <div class="callout-head"><b>A company I helped start</b><span class="muted">2017 – 2019</span></div>
+    <a href="https://www.resortpass.com/"><img src="img/work/resortpass.webp" alt="ResortPass" width="150" height="62" loading="lazy"></a>
+    <h3>Co-founder and CPO</h3>
+    <p>ResortPass is the marketplace that gets locals into luxury hotels for the day. As technical co-founder I took on product and engineering from day one, then hired and led the team that shipped the booking platform and the hotel partner portal.</p>
   </div>
 
   <ol class="jobs">
@@ -317,13 +326,6 @@
           <li><div class="tile"><img src="img/work/mars.svg" alt="Mars" width="88" height="26" loading="lazy"></div>Led product and UX for Mars Petcare's booking management software.</li>
           <li><div class="tile"><img src="img/work/composer.webp" alt="Composer" width="116" height="24" loading="lazy"></div>Built one of the first AI editorial platforms, tuned to each client's house style.</li>
         </ul>
-      </div>
-    </li>
-    <li class="job">
-      <div class="tile"><img src="img/work/resortpass.webp" alt="" width="112" height="46" loading="lazy"></div>
-      <header><h3>Co-founder and founding CPO</h3><p class="at"><b>ResortPass</b> &middot; 2017 – 2019</p></header>
-      <div class="did">
-        <p>Technical co-founder of the marketplace that gets locals into luxury hotels for the day. I owned product and engineering from day one, shipped the booking platform and the hotel partner portal, and hired and led the team.</p>
       </div>
     </li>
     <li class="job">
