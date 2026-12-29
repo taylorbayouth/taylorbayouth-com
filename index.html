@@ -113,6 +113,8 @@
   /* Easier to hit with a thumb. Nothing moves. */
   #projects p.say a { padding-block:10px; }
   .more a, #code p a { padding-block:3px; }
+  /* The focus ring hugs the words, so it never runs through the line above or below. */
+  #projects p.say a:focus-visible, .more a:focus-visible, #code p a:focus-visible { padding-block:0; outline-offset:2px; }
   section { padding-top:var(--gap); }
 
   .top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 16px; padding-top:18px; font-size:1rem; }
@@ -165,13 +167,14 @@
   #avery { margin-top:var(--gap); padding-top:0; background:#dcd4f7; --ink:#1a1330; color:var(--ink); }
   @media (prefers-color-scheme:dark) { #avery { background:#1a1330; --ink:#dcd4f7; } }
   #avery .stand { gap:24px; }
-  #avery .stand > div { align-self:center; max-width:600px; padding:clamp(48px, 6vw, 84px) 0; }
-  #avery h2 { margin-bottom:.36em; font:900 clamp(46px, 7vw, 94px)/.88 Gabarito, "Franklin Fallback", sans-serif; letter-spacing:-.04em; text-wrap:balance; }
+  #avery .stand > div { align-self:center; padding:clamp(48px, 6vw, 84px) 0; }
+  #avery .stand p { max-width:600px; }
+  #avery h2 { margin-bottom:.36em; font:900 min(6.8vw - 6px, 92px)/.88 Gabarito, "Franklin Fallback", sans-serif; letter-spacing:-.04em; text-wrap:balance; }
   #avery .hand { flex:none; width:clamp(250px, 33vw, 420px); padding-top:52px; }
   .two { display:grid; grid-template-columns:1fr 1fr; }
   .two > :first-child > * { padding-left:var(--side); padding-right:32px; }
   .two > :last-child > * { padding-left:32px; padding-right:var(--side); }
-  #code h2 { border-bottom:2px solid; font-size:clamp(30px, 5vw, 64px); line-height:.86; font-weight:650; letter-spacing:-.045em; text-shadow:.045em 0 var(--bg), -.045em 0 var(--bg), 0 .045em var(--bg); }
+  #code h2 { padding-top:.07em; border-bottom:2px solid; font-size:clamp(30px, 5vw, 64px); line-height:.72; font-weight:650; letter-spacing:-.045em; }
   #code h2 a { position:relative; text-decoration:none; }
   #code h2 a:hover { opacity:.72; }
   #code p { padding-top:22px; text-wrap:pretty; }
@@ -179,7 +182,7 @@
   /* Work. Logos stand on the line too: --w is the width in px on a wide screen, --s in vw on a phone, --d how far a g or a p hangs below. */
   .firms img { --px:calc(var(--w) * min(1px, .078vw)); flex:none; width:var(--px); margin-bottom:calc(var(--px) * var(--d, 0) * -1); }
   .logo { mix-blend-mode:multiply; }
-  @media (prefers-color-scheme:dark) { .logo { color:#121212; filter:grayscale(1) invert(1); mix-blend-mode:screen; } }
+  @media (prefers-color-scheme:dark) { .logo { color:#121212; filter:grayscale(1) invert(1); mix-blend-mode:screen; } .logo.flat { filter:brightness(0) invert(.8); } }
   .job { padding-top:var(--gap); }
   .cco { margin-top:var(--gap); padding-block:clamp(52px, 6.4vw, 92px); --line:rgb(111 54 246); background:rgb(111 54 246 / .09); }
   @media (prefers-color-scheme:dark) { .cco { --line:rgb(150 112 255); background:rgb(111 54 246 / .24); } }
@@ -195,6 +198,7 @@
   @media (prefers-color-scheme:dark) { #book { border-bottom:1px solid #2b2b2b; } }
   .title { margin-bottom:-.085em; font:700 clamp(40px, 10.8vw, 150px)/.9 "Helvetica Neue", "Libre Franklin", "Franklin Fallback", sans-serif; letter-spacing:-.045em; text-transform:uppercase; }
   .title a { text-decoration:none; }
+  .title a:focus-visible { display:inline-block; }
   /* Three jobs, and each one's words sit under its own logo. */
   @media (min-width:761px) { .thirds { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:clamp(28px, 4.4vw, 64px); } }
   .past { padding-top:22px; }
@@ -237,6 +241,7 @@
     #beatstack .video { border-bottom:2px solid var(--ink); }
     #beatstack .paper { --w:calc(100vw - 2 * var(--pad)); width:auto; margin-top:24px; padding-inline:var(--pad); border-bottom:2px solid; }
     #avery .stand { display:block; }
+    #avery h2 { font-size:min((100vw - 2 * var(--pad)) / 8.5, max(46px, 7vw)); }
     #avery .stand > div { padding-bottom:0; }
     #avery .hand { display:block; width:min(74vw, 320px); height:min(92vw, 400px); margin:34px auto 0; padding:0; overflow:hidden; }
     .two { display:block; }
@@ -248,8 +253,13 @@
     .past { padding-top:18px; }
     .past > div + div { margin-top:28px; }
   }
-  /* On a phone held sideways the poster shows one row of pigeons, and the button goes back to the middle. */
-  @media (max-width:760px) and (orientation:landscape) { .walk a svg { top:0; } }
+  /* On a phone held sideways the poster shows one row of pigeons, and both videos fit the screen. */
+  @media (max-width:760px) and (orientation:landscape) {
+    .walk { max-height:min(92vh, 49.7vw); }
+    .walk a svg { top:0; }
+    #beatstack .video { width:100%; max-height:92vh; }
+    #beatstack video { object-fit:contain; }
+  }
   /* The photos only slide sideways where a finger can do it. One swipe, one photo. */
   @media (max-width:760px) and (pointer:coarse) {
     .strip { display:flex; gap:10px; overflow-x:auto; padding-inline:var(--pad); border-bottom:2px solid; scroll-snap-type:x mandatory; scroll-padding-inline:var(--pad); scrollbar-width:none; }
@@ -257,6 +267,12 @@
     .row { display:contents; }
     .row img { flex:none; width:auto; max-width:none; height:54vw; scroll-snap-align:start; scroll-snap-stop:always; }
     .row:first-child img:last-child { order:1; }
+  }
+  /* On paper browsers leave out backgrounds, and a page printed from dark mode keeps its white logos. */
+  @media print {
+    .cco img { filter:brightness(0); }
+    #book { --ink:#121212; background:none; color:#121212; }
+    .coast { break-inside:avoid; }
   }
 </style>
 </head>
@@ -290,7 +306,7 @@ Lem reaches a wall. He turns around.</pre></div></a>
       <a class="o-me" href="#contact"><img src="/img/headshot.jpg" alt="Taylor Bayouth. Get in touch." width="315" height="315"></a>
     </div>
   </div>
-  <div class="in"><p class="say">And how it makes their lives better. I'm Taylor Bayouth, Director of Product at <a href="#work">Community.co</a>. I've been shipping software for 20+ years. I also happen to code, and lately I've made <a href="#game">a puzzle game about a pigeon</a>, <a href="#beatstack">an app for writing movies</a> and <a href="#avery">an agent that only does reminders</a>. There's also <a href="#book">a book about stealing the Mona Lisa</a>.</p></div>
+  <div class="in"><p class="say">And how it makes their lives better. I'm Taylor Bayouth, Director of Product at <a href="#work">Community.co</a>. I've been shipping software for 20+ years. I&nbsp;also happen to code. I've made <a href="#game">a&nbsp;puzzle game about a&nbsp;pigeon</a>, <a href="#beatstack">an&nbsp;app for writing movies</a> and <a href="#avery">an&nbsp;agent that only does reminders</a>. There's also <a href="#book">a&nbsp;book about stealing the Mona Lisa</a>.</p></div>
 </section>
 
 <div id="projects">
@@ -303,7 +319,7 @@ Lem reaches a wall. He turns around.</pre></div></a>
     <div class="more">
       <p>You place the blocks, press Play and watch. If the path doesn't work, your blocks snap back into place. Move one and try again.</p>
       <p>There are 80+ levels across 8 worlds, from The Park to The Coast. No timers, no ads, no <span class="nb">in-app</span> purchases.</p>
-      <p>I first built it more than three years ago in Dreams, a PlayStation game that lets you make your own games. I tried to rebuild it in Unity several times after that and failed every time. That was before AI.</p>
+      <p>I first built it more than three years ago in Dreams, a PlayStation game that lets you make your own games. I&nbsp;tried to rebuild it in Unity several times after that and failed every time. That was before AI.</p>
     </div>
   </div>
 </section>
@@ -311,7 +327,7 @@ Lem reaches a wall. He turns around.</pre></div></a>
 <section id="beatstack">
   <div class="stand in">
     <div class="video yt clip" data-title="the Beatstack demo"><video src="/img/beatstack/demo.mp4" poster="/img/beatstack/board.webp" playsinline preload="none"></video><a href="/img/beatstack/demo.mp4" aria-label="Play: the Beatstack demo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
-    <div class="paper"><div class="sheet"><pre><span aria-hidden="true">1.</span>EXT. PARK - DAY
+    <div class="paper" role="group" aria-label="A page from a screenplay"><div class="sheet"><pre><span aria-hidden="true">1.</span>EXT. PARK - DAY
 
 A flock of pigeons takes off.
 
@@ -329,7 +345,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
     <div class="say"><h2><a href="https://beatstack.io/">Beatstack</a></h2> <p>is a Mac app for writing movies. You plan the screenplay beat by beat and see how it's paced before you've written a page. Then you write the script with the outline beside it, so you don't lose your place.</p>
       <p class="say">$59.99 (one-time) at <a href="https://beatstack.io/">beatstack.io</a>.</p></div>
     <div class="more">
-      <p>The longer a sequence should run, the wider its card, so you can see a long second act coming. The line across the top follows the tension.</p>
+      <p>The longer a sequence should run, the wider its card, so you can see a long second act coming. The line across the top of the board follows the tension.</p>
       <p>There's AI if you want it. If you don't, you can turn it off completely.</p>
     </div>
   </div>
@@ -338,7 +354,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
 <section id="avery">
   <div class="stand in">
     <div>
-      <h2>Avery has one job. She never forgets it.</h2>
+      <h2>Avery has one job. <br>She never forgets it.</h2>
       <p class="say">Avery is the agent that doesn't try to do too much. She does reminders, plain and simple, right in WhatsApp. Never forget anything again.</p>
       <p class="say">$4.99/month (cancel any time) at <a href="https://textavery.com/">textavery.com</a>. There's no app to install.</p>
     </div>
@@ -348,7 +364,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
 
 <section id="code">
   <div class="two">
-    <div><h2><a href="https://github.com/taylorbayouth/open-classify">open-classify</a></h2><p>Small classifiers read each message before your main model does and decide whether it gets routed, blocked or answered. The most expensive model shouldn't be the first thing every request touches. It's open source, on <a href="https://github.com/taylorbayouth/open-classify">GitHub</a>.</p></div>
+    <div><h2><a href="https://github.com/taylorbayouth/open-classify">open-classify</a></h2><p>Small classifiers read each message first and decide whether it gets routed, blocked or answered before it reaches your main model. The most expensive model shouldn't be the first thing every request touches. It's open source, on <a href="https://github.com/taylorbayouth/open-classify">GitHub</a>.</p></div>
     <div><h2><a href="https://github.com/Taylor-Bayouth/browser-agent">browser-agent</a></h2><p>It lets an AI agent use real Chrome. The browser already knows what's on the page, so it hands over a compact text map instead of screenshots. It's open source too, on <a href="https://github.com/Taylor-Bayouth/browser-agent">GitHub</a>. Free, take it and do whatever you want with it.</p></div>
   </div>
 </section>
@@ -378,20 +394,20 @@ Lem reaches a wall. He turns around.</pre></div></div>
         <img class="logo" style="--w:94; --s:19" src="/img/work/mattel.svg" alt="Mattel" width="112" height="112" loading="lazy">
       </div>
       <div>
-        <img class="logo" style="--w:168; --s:36" src="/img/work/mars.svg" alt="Mars" width="200" height="59" loading="lazy">
+        <img class="logo" style="--w:168; --s:36; --d:.013" src="/img/work/mars.svg" alt="Mars" width="200" height="59" loading="lazy">
         <img class="logo" style="--w:170; --s:40; --d:.05" src="/img/work/composer.webp" alt="Composer" width="300" height="62" loading="lazy">
       </div>
     </div>
     <div class="words half in">
-      <div class="say"><h3>Bayouth Media,</h3> <p><span class="nb">2019 – 2026.</span> I spent seven years consulting for startups and Fortune 500s. I ran the roadmap when a team needed direction and wrote code when it needed a force multiplier. Most clients asked me to go beyond the original scope.</p></div>
-      <div class="more"><p>For <b>Hawaiian Airlines</b> I prototyped <span class="nb">seat-back</span> entertainment you could use without touching the screen, for flying after COVID. I set product, email and commerce strategy for <b>Mattel</b>'s Collector platform. I led product and UX for <b>Mars</b> Petcare's booking management software. For <b>Composer</b> I built one of the first AI editorial platforms, tuned to each client's house style. And I was Head of Product at <b>LiftOff</b>, a software agency, leading product for Skin Laundry, iPourIt and Bowie Barker.</p></div>
+      <div class="say"><h3>Bayouth Media,</h3> <p><span class="nb">2019 – 2026.</span> I&nbsp;spent seven years consulting for startups and Fortune 500s. I&nbsp;ran the roadmap when a team needed direction and wrote code when it needed a force multiplier. Most clients asked me to go beyond the original scope.</p></div>
+      <div class="more"><p>For <b>Hawaiian Airlines</b> I prototyped <span class="nb">seat-back</span> entertainment you could use without touching the screen, for flying after COVID. I&nbsp;set product, email and commerce strategy for <b>Mattel</b>'s Collector platform. I&nbsp;led product and UX for <b>Mars</b> Petcare's booking management software. For <b>Composer</b> I built one of the first AI editorial platforms, tuned to each client's house style. And I was Head of Product at <b>LiftOff</b>, a software agency, leading product for Skin Laundry, iPourIt and Bowie Barker.</p></div>
     </div>
   </div>
 
   <div class="job rp">
     <div class="stand in"><a href="https://www.resortpass.com/"><img src="/img/work/resortpass.webp" alt="ResortPass" width="220" height="91" loading="lazy"></a></div>
     <div class="words in">
-      <div class="say"><h3>Co-founder and CPO<span class="vh"> of ResortPass</span>,</h3> <p><span class="nb">2017 – 2019.</span> ResortPass lets you spend the day at a luxury hotel without booking a room. You book a day pass, a cabana or a spa visit instead.</p></div>
+      <div class="say"><h3>Co-founder and CPO<span class="vh"> of ResortPass</span>,</h3> <p><span class="nb">2017 – 2019.</span> ResortPass lets you spend the day at a luxury hotel without booking a room. You book a day pass, a&nbsp;cabana or a spa visit instead.</p></div>
       <div class="more"><p>As technical co-founder I designed and shipped the booking platform and the hotel partner portal, and I recruited and led the engineering, product and QA teams.</p></div>
     </div>
   </div>
@@ -399,7 +415,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
   <div id="book">
     <div class="stand in"><h3 class="title"><a href="https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077">How to <span style="color:#4a90d9">S</span><span style="color:#ee5a3c">t</span>eal th<span style="color:#4cb963">e</span> Mon<span style="color:#f3e14b">a</span>&nbsp;<span style="color:#e52a5a">L</span>isa</a></h3></div>
     <div class="words in">
-      <p class="say">I wrote a book. It's an illustrated, step-by-step guide to seven heists, from the Hope Diamond to the Crown Jewels. You'll learn how to scale buildings, reinvent your identity, camouflage a getaway car and fence your stolen goods. <a href="https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077">Penguin Random House</a> published it in 2016.</p>
+      <p class="say">I wrote a book. It's an illustrated, <span class="nb">step-by-step</span> guide to seven heists, from the Hope Diamond to the Crown Jewels. You'll learn how to scale buildings, reinvent your identity, camouflage a getaway car and fence your stolen goods. <a href="https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077">Penguin Random House</a> published it in 2016.</p>
     </div>
   </div>
 
@@ -407,7 +423,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
     <div class="shelf stand firms thirds in">
       <div>
         <img class="logo" style="--w:112; --s:20" src="/img/work/choice-maternity.webp" alt="" width="240" height="310" loading="lazy">
-        <img class="logo" style="--w:210; --s:34" src="/img/work/ziprecruiter.webp" alt="" width="480" height="108" loading="lazy">
+        <img class="logo flat" style="--w:210; --s:34" src="/img/work/ziprecruiter.webp" alt="" width="480" height="108" loading="lazy">
         <img class="logo" style="--w:170; --s:27" src="/img/work/idealab.webp" alt="" width="400" height="106" loading="lazy">
       </div>
     </div>
@@ -415,9 +431,9 @@ Lem reaches a wall. He turns around.</pre></div></div>
       <div><h3>Choice Maternity,</h3> Product Owner, <span class="nb">2015 – 2017</span>
         <p>I launched a clothing subscription for pregnant women at work. <span class="nb">High-end</span> maternity wear is expensive and you only wear it for a few months, so a subscription made the math work.</p></div>
       <div><h3>ZipRecruiter,</h3> Director of Product Management, <span class="nb">2014 – 2015</span>
-        <p>I made it one click to apply for a job, and the application rate went up <b>69%</b>. I also launched their first iOS and Android apps, and mobile went from <b>0 to 5%</b> of all <span class="nb">job-seeker</span> engagement in under a year.</p></div>
+        <p>I made it one click to apply for a job, and the application rate went up <b>69%</b>. I&nbsp;also launched their first iOS and Android apps, and mobile went from <b>0 to 5%</b> of all <span class="nb">job-seeker</span> engagement in under a year.</p></div>
       <div><h3>Idealab,</h3> Product Owner for Punchcard, <span class="nb">2011 – 2014</span>
-        <p>Punchcard was a loyalty app built at Idealab, the startup incubator in Pasadena. I led product for the mobile apps, the analytics platform for businesses, the website and the brand.</p></div>
+        <p>Punchcard was a loyalty app built at the Pasadena startup incubator. I&nbsp;led product for the mobile apps, the analytics platform for businesses, the website and the brand.</p></div>
     </div>
     <p class="say in">The rest is on <a href="https://www.linkedin.com/in/taylorbayouth/">LinkedIn</a>.</p>
   </div>
@@ -469,7 +485,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
     var minutes = Math.round(seconds / 60), text;
     var most = Object.keys(spent).sort(function (a, b) { return spent[b] - spent[a]; })[0];
     // After a reload, or a Back that starts the page over, the clock is wrong. Say nothing.
-    if (seconds < 25 && /reload|back/.test((performance.getEntriesByType('navigation')[0] || {}).type)) return;
+    if (/reload|back/.test((performance.getEntriesByType('navigation')[0] || {}).type)) return;
     if (seconds < 25 || !most) text = 'You got here in ' + (seconds < 2 ? 'about a second' : Math.round(seconds) + ' seconds') + '. Fair enough.';
     else text = "You've been here for about " + (seconds < 50 ? Math.round(seconds / 10) * 10 + ' seconds' : (count[minutes] || minutes) + (minutes === 1 ? ' minute' : ' minutes'))
       + '. You spent the longest ' + places[most]
