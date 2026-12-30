@@ -126,7 +126,9 @@
   h1 { padding-top:clamp(26px, 5.4vw, 70px); font-size:clamp(43px, 8.1vw, 108px); line-height:.98; letter-spacing:-.045em; font-weight:700; text-wrap:balance; }
   #hello .say { max-width:33em; padding-top:26px; font-size:clamp(1.375rem, 2.35vw, 1.9375rem); line-height:1.27; }
   #hello .shelf { padding-top:clamp(20px, 3vw, 40px); }
-  .o-lem { width:min(8.6vw, 110px); }
+  /* The game's name and Beatstack's sit over their drawings, on the same line. */
+  .o-lem { width:min(10.2vw, 130px); }
+  .o-lem > img { width:92%; margin:21% auto 0; }
   .o-slate { width:min(14.4vw, 184px); }
   .o-hand { width:min(19vw, 244px); }
   .o-book { width:min(11.6vw, 150px); }
@@ -233,7 +235,8 @@
     .shelf > div, .cco .pubs { display:flex; align-items:flex-end; justify-content:space-between; padding-inline:var(--pad); border-bottom:2px solid var(--line, var(--ink)); }
     .shelf > div + div { margin-top:24px; }
     #hello .shelf { padding-top:14px; }
-    .o-lem { width:20vw; } .o-slate { width:27vw; } .o-hand { width:33vw; }
+    .o-lem { width:23vw; } .o-slate { width:27vw; } .o-hand { width:33vw; }
+    .o-lem > img { width:80%; margin-top:11%; }
     .o-book { width:23vw; } .o-pool { width:38vw; } .o-me { width:21vw; }
     .walk a img { width:72%; }
     #beatstack .stand { display:block; padding:0; border:0; }
@@ -281,7 +284,7 @@
   <h1 class="in">I obsess about how people use software.</h1>
   <div class="shelf stand in">
     <div>
-      <a class="o-lem" href="#game"><img src="/img/lem/lem-key.webp" alt="Lem, the pigeon from A Walk in the Park, carrying a key" width="511" height="700"></a>
+      <a class="o-lem" href="#game"><picture><source srcset="/a-walk-in-the-park/img/logo-blue-dark.svg" media="(prefers-color-scheme:dark)"><img src="/a-walk-in-the-park/img/logo-blue.svg" alt="A Walk in the Park" width="1240" height="210"></picture><img src="/img/lem/lem-key.webp" alt="Lem the pigeon, carrying a key" width="511" height="700"></a>
       <a class="o-slate" href="#beatstack"><picture><source srcset="/img/beatstack/clapper-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/beatstack/clapper.svg" alt="Beatstack, drawn as a clapperboard with a pencil for the clapper" width="515" height="599"></picture></a>
       <a class="o-hand" href="#avery"><picture><source srcset="/img/avery/hand-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/avery/hand.svg" alt="Avery's hand, with a red string tied around one finger" width="664" height="940"></picture></a>
     </div>
