@@ -38,7 +38,7 @@
       "name": "Taylor Bayouth: product leader and engineer",
       "isPartOf": { "@id": "https://www.taylorbayouth.com/#website" },
       "mainEntity": { "@id": "https://www.taylorbayouth.com/#person" },
-      "dateModified": "2026-12-29"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "Person",
@@ -131,8 +131,12 @@
   .o-lem picture img { width:74%; margin-inline:auto; }
   .o-lem > img { width:92%; margin:21% auto 0; }
   .o-slate { width:min(14.4vw, 184px); }
-  .o-hand { width:min(19vw, 244px); }
+  .o-hand { position:relative; width:min(19vw, 244px); }
+  /* Avery's name goes beside the bow, in the same ink as the hand. */
+  .o-hand span { position:absolute; top:30%; right:71%; transform:translateY(-50%); color:#1a1330; font:900 min(1.6vw, 20.5px)/1 Gabarito, "Franklin Fallback", sans-serif; letter-spacing:-.02em; }
+  @media (prefers-color-scheme:dark) { .o-hand span { color:#dcd4f7; } }
   .o-book { width:min(11.6vw, 150px); }
+  .o-book svg { display:block; width:max(60%, 70px); margin:0 auto 8%; overflow:visible; }
   .o-pool { width:min(17.4vw, 222px); }
   .o-me { width:min(9.6vw, 122px); }
   @media (hover:hover) {
@@ -237,6 +241,7 @@
     .shelf > div + div { margin-top:24px; }
     #hello .shelf { padding-top:14px; }
     .o-lem { width:23vw; } .o-slate { width:27vw; } .o-hand { width:33vw; }
+    .o-hand span { font-size:3.2vw; }
     .o-lem > img { width:80%; margin-top:11%; }
     .o-book { width:23vw; } .o-pool { width:38vw; } .o-me { width:21vw; }
     .walk a img { width:min(31%, var(--tall) * .55); }
@@ -287,10 +292,10 @@
     <div>
       <a class="o-lem" href="#game"><picture><source srcset="/a-walk-in-the-park/img/logo-stacked-blue-dark.svg" media="(prefers-color-scheme:dark)"><img src="/a-walk-in-the-park/img/logo-stacked-blue.svg" alt="A Walk in the Park" width="968" height="659"></picture><img src="/img/lem/lem-key.webp" alt="Lem the pigeon, carrying a key" width="511" height="700"></a>
       <a class="o-slate" href="#beatstack"><picture><source srcset="/img/beatstack/clapper-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/beatstack/clapper.svg" alt="Beatstack, drawn as a clapperboard with a pencil for the clapper" width="515" height="599"></picture></a>
-      <a class="o-hand" href="#avery"><picture><source srcset="/img/avery/hand-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/avery/hand.svg" alt="Avery's hand, with a red string tied around one finger" width="664" height="940"></picture></a>
+      <a class="o-hand" href="#avery"><span>Avery</span><picture><source srcset="/img/avery/hand-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/avery/hand.svg" alt="A hand with a red string tied around one finger" width="664" height="940"></picture></a>
     </div>
     <div>
-      <a class="o-book" href="#book"><img src="/img/book-cover.png" alt="Cover of How to Steal the Mona Lisa by Taylor Bayouth" width="330" height="450"></a>
+      <a class="o-book" href="#book"><svg viewBox="0 0 1290.6 531.4" role="img" aria-label="Penguin Random House"><use href="/img/work/penguin-random-house.svg#logo"/></svg><img src="/img/book-cover.png" alt="Cover of How to Steal the Mona Lisa by Taylor Bayouth" width="330" height="450"></a>
       <a class="o-pool" href="#resortpass"><picture><source srcset="/img/work/resortpass-pool-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/work/resortpass-pool.svg" alt="ResortPass, drawn as a pool with a diving board" width="604" height="515"></picture></a>
       <a class="o-me" href="#contact"><img src="/img/headshot.jpg" alt="Taylor Bayouth. Get in touch." width="315" height="315"></a>
     </div>
