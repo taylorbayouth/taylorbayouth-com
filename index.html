@@ -128,6 +128,7 @@
   #hello .shelf { padding-top:clamp(20px, 3vw, 40px); }
   /* The game's name and Beatstack's sit over their drawings, on the same line. */
   .o-lem { width:min(10.2vw, 130px); }
+  .o-lem picture img { width:74%; margin-inline:auto; }
   .o-lem > img { width:92%; margin:21% auto 0; }
   .o-slate { width:min(14.4vw, 184px); }
   .o-hand { width:min(19vw, 244px); }
@@ -160,7 +161,7 @@
   .walk.on iframe, .walk.direct iframe { opacity:1; }
   .walk.on iframe { transition:opacity .35s .25s; }
   .walk a { align-content:center; gap:clamp(16px, 3vw, 44px); }
-  .walk a img { position:relative; width:min(37%, var(--tall) * .66); height:auto; }
+  .walk a img { position:relative; width:min(27%, var(--tall) * .48); height:auto; }
   .walk a svg { width:clamp(52px, 5.4vw, 120px); }
   #beatstack .stand { gap:clamp(24px, 3.4vw, 44px); }
   #beatstack .video { flex:1 1 0; background:#e9eff8; }
@@ -238,6 +239,7 @@
     .o-lem { width:23vw; } .o-slate { width:27vw; } .o-hand { width:33vw; }
     .o-lem > img { width:80%; margin-top:11%; }
     .o-book { width:23vw; } .o-pool { width:38vw; } .o-me { width:21vw; }
+    .walk a img { width:min(31%, var(--tall) * .55); }
     #beatstack .stand { display:block; padding:0; border:0; }
     #beatstack .video { border-bottom:2px solid var(--ink); }
     #beatstack .slate { display:none; }
