@@ -152,7 +152,7 @@
   }
 
   /* Projects */
-  .video, .video.clip { aspect-ratio:16/9; border-radius:0; }
+  .video { aspect-ratio:16/9; border-radius:0; }
   /* The ring has two colors because no single one shows up along the whole picture. */
   .video a:focus-visible { outline:0; }
   .video a:focus-visible::after { content:""; position:absolute; inset:0; border:4px solid #fff; box-shadow:inset 0 0 0 4px #121212; }
@@ -168,7 +168,11 @@
   .walk a img { position:relative; width:min(27%, var(--tall) * .48); height:auto; }
   .walk a svg { width:clamp(52px, 5.4vw, 120px); }
   #beatstack .stand { gap:clamp(24px, 3.4vw, 44px); }
-  #beatstack .video { flex:1 1 0; background:#e9eff8; }
+  #beatstack .video { flex:1 1 0; }
+  /* The play button sits under the words in the picture, so it never covers them. Once it plays, the picture waits a moment, or YouTube's own button would show. */
+  #beatstack .video a { place-items:start; }
+  #beatstack .video svg { left:6.4%; top:71%; width:clamp(44px, 9%, 72px); }
+  #beatstack .on img { transition-delay:.25s; }
   #beatstack .slate { flex:none; width:calc((100% - clamp(32px, 6vw, 96px)) * 4 / 11); }
   #avery { margin-top:var(--gap); padding-top:0; background:#dcd4f7; --ink:#1a1330; color:var(--ink); }
   @media (prefers-color-scheme:dark) { #avery { background:#1a1330; --ink:#dcd4f7; } }
@@ -264,7 +268,6 @@
   /* On a phone held sideways the video fits the screen. */
   @media (max-width:760px) and (orientation:landscape) {
     #beatstack .video { width:100%; max-height:92vh; }
-    #beatstack video { object-fit:contain; }
   }
   /* The photos only slide sideways where a finger can do it. One swipe, one photo. */
   @media (max-width:760px) and (pointer:coarse) {
@@ -319,7 +322,7 @@
 
 <section id="beatstack">
   <div class="stand in">
-    <div class="video yt clip" data-title="the Beatstack demo"><video src="/img/beatstack/demo.mp4" poster="/img/beatstack/board.webp" playsinline preload="none"></video><a href="/img/beatstack/demo.mp4" aria-label="Play: the Beatstack demo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+    <div class="video yt" data-yt="kc-_hX8ULjQ" data-title="the Beatstack trailer"><a href="https://www.youtube.com/watch?v=kc-_hX8ULjQ" aria-label="Play: the Beatstack trailer"><img src="/img/beatstack/trailer.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
     <picture class="slate"><source srcset="/img/beatstack/clapper-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/beatstack/clapper.svg" alt="A stamped print of a clapperboard covered in story cards, with a pencil for the clapper" width="515" height="599" loading="lazy"></picture>
   </div>
   <div class="words in">
@@ -472,7 +475,7 @@
       + '. You spent the longest ' + places[most]
       + (played.game && played.beatstack ? ' and played both videos.'
         : played.game ? ' and played the trailer' + (most === 'game' ? '.' : ' for the game.')
-        : played.beatstack ? ' and played the ' + (most === 'beatstack' ? 'demo.' : 'Beatstack demo.')
+        : played.beatstack ? ' and played the ' + (most === 'beatstack' ? 'trailer.' : 'Beatstack trailer.')
         : ' and skipped both videos.');
     note.textContent = text + " That's the kind of thing I'd notice if your browser sent it to me. (It doesn't.)";
     note.hidden = false;
