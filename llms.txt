@@ -1,6 +1,6 @@
 # Taylor Bayouth
 
-> Personal site of Taylor Bayouth, a product leader and engineer in Charleston, SC. Director of Product at Community.co since June 2026, working across product and engineering with the team building the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch. Maker of A Walk in the Park, a puzzle game for iPhone, iPad and Android, Beatstack, screenwriting software for Mac, and Avery, an AI agent for reminders in WhatsApp.
+> Personal site of Taylor Bayouth, a product leader and engineer in Charleston, SC. Director of Product at Community.co since June 2026, working across product and engineering with the team building the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch. Maker of A Walk in the Park, a puzzle game for iPhone, iPad and Android, Beatstack, screenwriting software for Mac, and Avery, an AI agent in WhatsApp that remembers things for you.
 
 ## Pages
 
