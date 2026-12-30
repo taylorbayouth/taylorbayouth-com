@@ -3,12 +3,13 @@
 .yt.clip { aspect-ratio:1280/590; }
 .yt video { display:block; width:100%; height:100%; object-fit:cover; }
 .yt iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
-.yt a { position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit; }
+.yt a { position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit; -webkit-tap-highlight-color:transparent; }
 .yt a:focus-visible { outline:4px solid #f4b928; outline-offset:-4px; }
 .yt a img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .35s ease; }
-.yt a svg { position:relative; width:clamp(48px, 18%, 76px); border-radius:50%; background:#fff; fill:#2a2140; box-shadow:0 4px 18px rgba(42,33,64,.32); }
+.yt a svg { position:relative; width:clamp(48px, 18%, 76px); border-radius:50%; background:#fff; fill:#2a2140; }
 .yt a:hover svg, .yt a:focus-visible svg { background:#f4b928; }
-.yt.on a img, .yt.on a svg { opacity:0; }
+.yt.on a img { opacity:0; }
+.yt.on a svg { visibility:hidden; }
 .yt.direct iframe { pointer-events:auto; }
 .yt.direct a { display:none; }
 @media (prefers-reduced-motion: reduce) { .yt a img { transition:none; } }

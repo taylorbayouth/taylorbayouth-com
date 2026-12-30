@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.taylorbayouth.com/img/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I obsess about how people use software. Below it, standing on one line: a pigeon with a key, a screenplay page, a hand with a string on its finger, a book cover, a photograph and Taylor.">
+<meta property="og:image:alt" content="I obsess about how people use software. Below it, standing on one line: a pigeon with a key, a clapperboard with a pencil for the clapper, a hand with a string on its finger, a book cover, a pool with a diving board and Taylor.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -79,7 +79,6 @@
   @font-face { font-family:"Libre Franklin"; src:url(/fonts/libre-franklin.woff2) format("woff2"); font-weight:400 800; font-display:swap; }
   @font-face { font-family:"Franklin Fallback"; src:local("Arial"); font-weight:400; size-adjust:102.9%; ascent-override:93.9%; descent-override:23.9%; line-gap-override:0%; }
   @font-face { font-family:"Franklin Fallback"; src:local("Arial Bold"), local("Arial-BoldMT"); font-weight:700; size-adjust:99%; ascent-override:97.6%; descent-override:24.9%; line-gap-override:0%; }
-  @font-face { font-family:"Courier Prime"; src:url(/fonts/courier-prime.woff2) format("woff2"); font-display:swap; }
   @font-face { font-family:Gabarito; src:url(/img/avery/gabarito.woff2) format("woff2"); font-weight:400 900; font-display:swap; }
 
   :root { color-scheme:light dark; --bg:#fff; --ink:#121212; --soft:#595959; --ring:#2f6fe0; --pad:clamp(20px, 5vw, 64px); --side:max(var(--pad), (100vw - 1240px) / 2); --gap:clamp(68px, 9vw, 124px); }
@@ -127,29 +126,25 @@
   h1 { padding-top:clamp(26px, 5.4vw, 70px); font-size:clamp(43px, 8.1vw, 108px); line-height:.98; letter-spacing:-.045em; font-weight:700; text-wrap:balance; }
   #hello .say { max-width:33em; padding-top:26px; font-size:clamp(1.375rem, 2.35vw, 1.9375rem); line-height:1.27; }
   #hello .shelf { padding-top:clamp(20px, 3vw, 40px); }
-  .o-lem { width:min(8.6vw, 110px); }
-  .o-page { --w:min(14.4vw, 184px); width:var(--w); }
+  /* The game's name and Beatstack's sit over their drawings, on the same line. */
+  .o-lem { width:min(10.2vw, 130px); }
+  .o-lem > img { width:92%; margin:21% auto 0; }
+  .o-slate { width:min(14.4vw, 184px); }
   .o-hand { width:min(19vw, 244px); }
   .o-book { width:min(11.6vw, 150px); }
-  .o-photo { width:min(17.4vw, 222px); }
+  .o-pool { width:min(17.4vw, 222px); }
   .o-me { width:min(9.6vw, 122px); }
   @media (hover:hover) {
     /* Point at a phrase and the thing it's about stays put while the others step back. Point at the thing and its phrase lights up. */
     #hello:has(.say [href="#game"]:hover) .shelf a:not(.o-lem),
-    #hello:has(.say [href="#beatstack"]:hover) .shelf a:not(.o-page),
+    #hello:has(.say [href="#beatstack"]:hover) .shelf a:not(.o-slate),
     #hello:has(.say [href="#avery"]:hover) .shelf a:not(.o-hand),
     #hello:has(.say [href="#book"]:hover) .shelf a:not(.o-book) { opacity:.16; }
     #hello:has(.o-lem:hover) .say [href="#game"],
-    #hello:has(.o-page:hover) .say [href="#beatstack"],
+    #hello:has(.o-slate:hover) .say [href="#beatstack"],
     #hello:has(.o-hand:hover) .say [href="#avery"],
     #hello:has(.o-book:hover) .say [href="#book"] { text-decoration-thickness:3px; }
   }
-  /* A screenplay page. The type is sized from the page's own width, --w. */
-  .sheet { --u:calc((var(--w) - 2px) / 100); overflow:hidden; background:#fff; color:#1b1b1b; border:1px solid #c9c9c9; border-bottom:0; }
-  .sheet pre { position:relative; margin:0; padding:calc(var(--u) * 15) 0 0 calc(var(--u) * 9); font:calc(var(--u) * 3.42)/1.24 "Courier Prime", "Courier New", monospace; }
-  .sheet span { position:absolute; top:calc(var(--u) * 6); right:calc(var(--u) * 8); }
-  .o-page .sheet { aspect-ratio:8.5/10.4; }
-  @media (prefers-color-scheme:dark) { .sheet { background:#eceae4; border-color:#eceae4; } }
 
   /* Projects */
   .video, .video.clip { aspect-ratio:16/9; border-radius:0; }
@@ -157,13 +152,19 @@
   .video a:focus-visible { outline:0; }
   .video a:focus-visible::after { content:""; position:absolute; inset:0; border:4px solid #fff; box-shadow:inset 0 0 0 4px #121212; }
   #game { scroll-margin-top:calc(var(--gap) * -1); }
-  .walk { width:100%; max-height:92vh; border-bottom:2px solid var(--ink); }
-  .walk picture { position:absolute; inset:0; }
-  .walk a img { object-position:50% 100%; }
+  /* A strip of every world. They stay put and the video fades in over the middle, so a short, wide window shows more of them and never black bars.
+     It waits a moment first, or YouTube's own play button would show while it fades. */
+  .walk { --tall:92vh; box-sizing:content-box; width:100%; max-height:var(--tall); border-bottom:2px solid var(--ink); }
+  .walk .worlds { position:absolute; width:100%; height:100%; object-fit:cover; }
+  .walk iframe { width:min(100%, var(--tall) * 16 / 9); margin-inline:auto; opacity:0; transition:opacity .2s; }
+  .walk.on iframe, .walk.direct iframe { opacity:1; }
+  .walk.on iframe { transition:opacity .35s .25s; }
+  .walk a { align-content:center; gap:clamp(12px, 3vw, 44px); }
+  .walk a img { position:relative; width:62%; height:auto; }
+  .walk a svg { width:clamp(52px, 5.4vw, 120px); }
   #beatstack .stand { gap:clamp(24px, 3.4vw, 44px); }
   #beatstack .video { flex:1 1 0; background:#e9eff8; }
-  #beatstack .paper { --w:calc((100vw - 2 * var(--side) - clamp(32px, 6vw, 96px)) * 4 / 11); flex:none; width:calc((100% - clamp(32px, 6vw, 96px)) * 4 / 11); }
-  #beatstack .sheet { aspect-ratio:8.5/7.4; }
+  #beatstack .slate { flex:none; width:calc((100% - clamp(32px, 6vw, 96px)) * 4 / 11); }
   #avery { margin-top:var(--gap); padding-top:0; background:#dcd4f7; --ink:#1a1330; color:var(--ink); }
   @media (prefers-color-scheme:dark) { #avery { background:#1a1330; --ink:#dcd4f7; } }
   #avery .stand { gap:24px; }
@@ -194,6 +195,7 @@
   @media (min-width:761px) { .half { grid-template-columns:1fr 1fr; column-gap:64px; } }
   .rp { margin-top:var(--gap); padding-block:clamp(48px, 5.6vw, 80px); --line:rgb(75 184 195); background:rgb(75 184 195 / .13); }
   @media (prefers-color-scheme:dark) { .rp { background:rgb(75 184 195 / .2); } }
+  .rp .stand a { width:clamp(250px, 30vw, 380px); }
   #book { padding-block:clamp(56px, 7vw, 100px) clamp(52px, 6.4vw, 92px); --ink:#fff; background:#000; color:#fff; }
   @media (prefers-color-scheme:dark) { #book { border-bottom:1px solid #2b2b2b; } }
   .title { margin-bottom:-.085em; font:700 clamp(40px, 10.8vw, 150px)/.9 "Helvetica Neue", "Libre Franklin", "Franklin Fallback", sans-serif; letter-spacing:-.045em; text-transform:uppercase; }
@@ -214,7 +216,7 @@
 
   #contact { padding-top:clamp(56px, 7vw, 100px); }
   .coast { position:relative; height:clamp(320px, 42vw, 560px); border-bottom:2px solid; }
-  .coast img { position:absolute; right:var(--side); bottom:0; width:clamp(74px, 8.6vw, 112px); }
+  .coast img { position:absolute; left:var(--side); bottom:0; width:clamp(74px, 8.6vw, 112px); }
   .coast .sky { inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; }
   .mail { display:flex; flex-wrap:wrap; align-items:baseline; gap:.1em .4em; margin-top:.5em; font-size:clamp(24px, 4vw, 54px); line-height:1.15; letter-spacing:-.035em; font-weight:650; }
   .mail a { text-decoration-thickness:2px; }
@@ -233,13 +235,13 @@
     .shelf > div, .cco .pubs { display:flex; align-items:flex-end; justify-content:space-between; padding-inline:var(--pad); border-bottom:2px solid var(--line, var(--ink)); }
     .shelf > div + div { margin-top:24px; }
     #hello .shelf { padding-top:14px; }
-    .o-lem { width:20vw; } .o-page { --w:27vw; } .o-hand { width:33vw; }
-    .o-book { width:23vw; } .o-photo { width:38vw; } .o-me { width:21vw; }
-    .walk { aspect-ratio:1; }
-    .walk a svg { top:14%; }
+    .o-lem { width:23vw; } .o-slate { width:27vw; } .o-hand { width:33vw; }
+    .o-lem > img { width:80%; margin-top:11%; }
+    .o-book { width:23vw; } .o-pool { width:38vw; } .o-me { width:21vw; }
+    .walk a img { width:72%; }
     #beatstack .stand { display:block; padding:0; border:0; }
     #beatstack .video { border-bottom:2px solid var(--ink); }
-    #beatstack .paper { --w:calc(100vw - 2 * var(--pad)); width:auto; margin-top:24px; padding-inline:var(--pad); border-bottom:2px solid; }
+    #beatstack .slate { display:none; }
     #avery .stand { display:block; }
     #avery h2 { font-size:min((100vw - 2 * var(--pad)) / 8.5, max(46px, 7vw)); }
     #avery .stand > div { padding-bottom:0; }
@@ -253,10 +255,8 @@
     .past { padding-top:18px; }
     .past > div + div { margin-top:28px; }
   }
-  /* On a phone held sideways the poster shows one row of pigeons, and both videos fit the screen. */
+  /* On a phone held sideways the video fits the screen. */
   @media (max-width:760px) and (orientation:landscape) {
-    .walk { max-height:min(92vh, 49.7vw); }
-    .walk a svg { top:0; }
     #beatstack .video { width:100%; max-height:92vh; }
     #beatstack video { object-fit:contain; }
   }
@@ -284,37 +284,25 @@
   <h1 class="in">I obsess about how people use software.</h1>
   <div class="shelf stand in">
     <div>
-      <a class="o-lem" href="#game"><img src="/img/lem/lem-key.webp" alt="Lem, the pigeon from A Walk in the Park, carrying a key" width="511" height="700"></a>
-      <a class="o-page" href="#beatstack" aria-label="Beatstack, shown as a page from a screenplay"><div class="sheet" aria-hidden="true"><pre><span>1.</span>EXT. PARK - DAY
-
-A flock of pigeons takes off.
-
-LEM, a pigeon, can't fly. He strolls
-after them, as though walking had been
-the plan all along.
-
-               GRANDMA (V.O.)
-       When you don't know, act as
-       though.
-
-Lem reaches a wall. He turns around.</pre></div></a>
+      <a class="o-lem" href="#game"><picture><source srcset="/a-walk-in-the-park/img/logo-blue-dark.svg" media="(prefers-color-scheme:dark)"><img src="/a-walk-in-the-park/img/logo-blue.svg" alt="A Walk in the Park" width="1240" height="210"></picture><img src="/img/lem/lem-key.webp" alt="Lem the pigeon, carrying a key" width="511" height="700"></a>
+      <a class="o-slate" href="#beatstack"><picture><source srcset="/img/beatstack/clapper-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/beatstack/clapper.svg" alt="Beatstack, drawn as a clapperboard with a pencil for the clapper" width="515" height="599"></picture></a>
       <a class="o-hand" href="#avery"><picture><source srcset="/img/avery/hand-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/avery/hand.svg" alt="Avery's hand, with a red string tied around one finger" width="664" height="940"></picture></a>
     </div>
     <div>
       <a class="o-book" href="#book"><img src="/img/book-cover.png" alt="Cover of How to Steal the Mona Lisa by Taylor Bayouth" width="330" height="450"></a>
-      <a class="o-photo" href="#photos"><img src="/img/photo-1-small.webp" alt="One of my photographs, a girl leaping mid-air over a living room couch" width="960" height="640"></a>
+      <a class="o-pool" href="#resortpass"><picture><source srcset="/img/work/resortpass-pool-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/work/resortpass-pool.svg" alt="ResortPass, drawn as a pool with a diving board" width="604" height="515"></picture></a>
       <a class="o-me" href="#contact"><img src="/img/headshot.jpg" alt="Taylor Bayouth. Get in touch." width="315" height="315"></a>
     </div>
   </div>
-  <div class="in"><p class="say">And how it makes their lives better. I'm Taylor Bayouth, Director of Product at <a href="#work">Community.co</a>. I've been shipping software for 20+ years. I&nbsp;also happen to code. I've made <a href="#game">a&nbsp;puzzle game about a&nbsp;pigeon</a>, <a href="#beatstack">an&nbsp;app for writing movies</a> and <a href="#avery">an&nbsp;agent that only does reminders</a>. There's also <a href="#book">a&nbsp;book about stealing the Mona Lisa</a>.</p></div>
+  <div class="in"><p class="say">And how it makes their lives better. I'm Taylor Bayouth, Director of Product at <a href="#work">Community.co</a>. I've been shipping software for 20+ years. I&nbsp;also happen to code. I've made <a href="#game">a&nbsp;puzzle game about a&nbsp;pigeon</a>, <a href="#beatstack">an&nbsp;app for writing movies</a> and <a href="#avery">an&nbsp;agent that only does reminders</a>. And I&nbsp;wrote <a href="#book">a&nbsp;book about stealing the Mona Lisa</a>.</p></div>
 </section>
 
 <div id="projects">
 <section id="game">
-  <div class="video yt walk" data-yt="NaQp8Q3sQfM" data-title="the trailer for A Walk in the Park"><a href="https://www.youtube.com/watch?v=NaQp8Q3sQfM" aria-label="Play: the trailer for A Walk in the Park"><picture><source media="(max-width:760px)" srcset="/img/lem/walk-phone.webp"><img src="/img/lem/walk.webp" srcset="/img/lem/walk-1280.webp 1280w, /img/lem/walk.webp 2560w" sizes="100vw" alt=""></picture><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
+  <div class="video yt walk" data-yt="NaQp8Q3sQfM" data-title="the trailer for A Walk in the Park"><img class="worlds" src="/img/lem/walk.webp" srcset="/img/lem/walk-1280.webp 1280w, /img/lem/walk.webp 2560w" sizes="100vw" alt=""><a href="https://www.youtube.com/watch?v=NaQp8Q3sQfM" aria-label="Play: the trailer for A Walk in the Park"><img src="/a-walk-in-the-park/img/logo.svg" alt="" width="2080" height="353"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
   <div class="words in">
     <div class="say"><h2><a href="/a-walk-in-the-park">A Walk in the Park</a></h2> <p>is a puzzle game inspired by Lemmings. Lem is a pigeon who always walks in a straight line. What he walks into is <span class="nb">up to you.</span></p>
-      <p class="say">You can't steer the pigeon. You can only build the path. Same goes for people using software.</p>
+      <p class="say">You can't steer the pigeon. You can only build the path.</p>
       <p class="say">$2.99 for iPhone, iPad and Android, on the <a href="https://apps.apple.com/us/app/a-walk-in-the-park/id6821469757">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.taylorbayouth.awalkinthepark">Google Play</a>.</p></div>
     <div class="more">
       <p>You place the blocks, press Play and watch. If the path doesn't work, your blocks snap back into place. Move one and try again.</p>
@@ -327,19 +315,7 @@ Lem reaches a wall. He turns around.</pre></div></a>
 <section id="beatstack">
   <div class="stand in">
     <div class="video yt clip" data-title="the Beatstack demo"><video src="/img/beatstack/demo.mp4" poster="/img/beatstack/board.webp" playsinline preload="none"></video><a href="/img/beatstack/demo.mp4" aria-label="Play: the Beatstack demo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9.4a1 1 0 0 1 1.5-.87l11 6.6a1 1 0 0 1 0 1.74l-11 6.6a1 1 0 0 1-1.5-.87z"/></svg></a></div>
-    <div class="paper" role="group" aria-label="A page from a screenplay"><div class="sheet"><pre><span aria-hidden="true">1.</span>EXT. PARK - DAY
-
-A flock of pigeons takes off.
-
-LEM, a pigeon, can't fly. He strolls
-after them, as though walking had been
-the plan all along.
-
-               GRANDMA (V.O.)
-       When you don't know, act as
-       though.
-
-Lem reaches a wall. He turns around.</pre></div></div>
+    <picture class="slate"><source srcset="/img/beatstack/clapper-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/beatstack/clapper.svg" alt="A stamped print of a clapperboard covered in story cards, with a pencil for the clapper" width="515" height="599" loading="lazy"></picture>
   </div>
   <div class="words in">
     <div class="say"><h2><a href="https://beatstack.io/">Beatstack</a></h2> <p>is a Mac app for writing movies. You plan the screenplay beat by beat and see how it's paced before you've written a page. Then you write the script with the outline beside it, so you don't lose your place.</p>
@@ -404,8 +380,8 @@ Lem reaches a wall. He turns around.</pre></div></div>
     </div>
   </div>
 
-  <div class="job rp">
-    <div class="stand in"><a href="https://www.resortpass.com/"><img src="/img/work/resortpass.webp" alt="ResortPass" width="220" height="91" loading="lazy"></a></div>
+  <div class="job rp" id="resortpass">
+    <div class="stand in"><a href="https://www.resortpass.com/"><picture><source srcset="/img/work/resortpass-pool-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/work/resortpass-pool.svg" alt="ResortPass" width="604" height="515" loading="lazy"></picture></a></div>
     <div class="words in">
       <div class="say"><h3>Co-founder and CPO<span class="vh"> of ResortPass</span>,</h3> <p><span class="nb">2017 – 2019.</span> ResortPass lets you spend the day at a luxury hotel without booking a room. You book a day pass, a&nbsp;cabana or a spa visit instead.</p></div>
       <div class="more"><p>As technical co-founder I designed and shipped the booking platform and the hotel partner portal, and I recruited and led the engineering, product and QA teams.</p></div>
@@ -422,9 +398,9 @@ Lem reaches a wall. He turns around.</pre></div></div>
   <div class="job">
     <div class="shelf stand firms thirds in">
       <div>
-        <img class="logo" style="--w:112; --s:20" src="/img/work/choice-maternity.webp" alt="" width="240" height="310" loading="lazy">
-        <img class="logo flat" style="--w:210; --s:34" src="/img/work/ziprecruiter.webp" alt="" width="480" height="108" loading="lazy">
-        <img class="logo" style="--w:170; --s:27" src="/img/work/idealab.webp" alt="" width="400" height="106" loading="lazy">
+        <img class="logo" style="--w:220; --s:30" src="/img/work/choice-maternity.svg" alt="" width="219" height="74" loading="lazy">
+        <img class="logo flat" style="--w:210; --s:29" src="/img/work/ziprecruiter.webp" alt="" width="480" height="108" loading="lazy">
+        <img class="logo" style="--w:170; --s:23" src="/img/work/idealab.webp" alt="" width="400" height="106" loading="lazy">
       </div>
     </div>
     <div class="past thirds in">
@@ -493,7 +469,7 @@ Lem reaches a wall. He turns around.</pre></div></div>
         : played.game ? ' and played the trailer' + (most === 'game' ? '.' : ' for the game.')
         : played.beatstack ? ' and played the ' + (most === 'beatstack' ? 'demo.' : 'Beatstack demo.')
         : ' and skipped both videos.');
-    note.textContent = text + " That's the kind of thing I'd notice if your browser sent it to me. It doesn't.";
+    note.textContent = text + " That's the kind of thing I'd notice if your browser sent it to me. (It doesn't.)";
     note.hidden = false;
   }
   // Written just before the end comes into view, so nothing jumps, and again when it's about to be read.
