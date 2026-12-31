@@ -181,13 +181,11 @@
   #avery .stand p { max-width:600px; }
   #avery h2 { margin-bottom:.36em; font:900 min(6.8vw - 6px, 92px)/.88 Gabarito, "Franklin Fallback", sans-serif; letter-spacing:-.04em; text-wrap:balance; }
   #avery .hand { flex:none; width:clamp(250px, 33vw, 420px); padding-top:52px; }
-  .two { display:grid; grid-template-columns:1fr 1fr; }
-  .two > :first-child > * { padding-left:var(--side); padding-right:32px; }
-  .two > :last-child > * { padding-left:32px; padding-right:var(--side); }
-  #code h2 { padding-top:.07em; border-bottom:2px solid; font-size:clamp(30px, 5vw, 64px); line-height:.72; font-weight:650; letter-spacing:-.045em; }
-  #code h2 a { position:relative; text-decoration:none; }
+  .repo { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px 64px; padding-inline:var(--side); }
+  #code h2 a { display:inline-block; }
+  #code h2 img { display:block; width:clamp(210px, 22vw, 280px); height:auto; }
   #code h2 a:hover { opacity:.72; }
-  #code p { padding-top:22px; text-wrap:pretty; }
+  #code p { text-wrap:pretty; }
 
   /* Work. Logos stand on the line too: --w is the width in px on a wide screen, --s in vw on a phone, --d how far a g or a p hangs below. */
   .firms img { --px:calc(var(--w) * min(1px, .078vw)); flex:none; width:var(--px); margin-bottom:calc(var(--px) * var(--d, 0) * -1); }
@@ -256,10 +254,7 @@
     #avery h2 { font-size:min((100vw - 2 * var(--pad)) / 8.5, max(46px, 7vw)); }
     #avery .stand > div { padding-bottom:0; }
     #avery .hand { display:block; width:min(74vw, 320px); height:min(92vw, 400px); margin:34px auto 0; padding:0; overflow:hidden; }
-    .two { display:block; }
-    .two > * > * { padding-inline:var(--pad) !important; }
-    #code .two > * + * { margin-top:44px; }
-    #code p { padding-top:16px; }
+    .repo { grid-template-columns:1fr; }
     .firms img { --px:min(var(--s) * 1vw, var(--w) * 1px); }
     .cco .pubs { justify-content:flex-start; }
     .past { padding-top:18px; }
@@ -347,9 +342,9 @@
 </section>
 
 <section id="code">
-  <div class="two">
-    <div><h2><a href="https://github.com/taylorbayouth/open-classify">open-classify</a></h2><p>Small classifiers read each message first and decide whether it gets routed, blocked or answered before it reaches your main model. The most expensive model shouldn't be the first thing every request touches. It's open source, on <a href="https://github.com/taylorbayouth/open-classify">GitHub</a>.</p></div>
-    <div><h2><a href="https://github.com/Taylor-Bayouth/browser-agent">browser-agent</a></h2><p>It lets an AI agent use real Chrome. The browser already knows what's on the page, so it hands over a compact text map instead of screenshots. It's open source too, on <a href="https://github.com/Taylor-Bayouth/browser-agent">GitHub</a>. Take it and do whatever you want with it.</p></div>
+  <div class="repo">
+    <h2><a href="https://github.com/Taylor-Bayouth/browser-agent"><picture><source srcset="/img/browser-agent/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/browser-agent/logo.svg" alt="Browser Agent" width="1584" height="200" loading="lazy"></picture></a></h2>
+    <p>It lets an AI agent use real Chrome. The browser already knows what's on the page, so it hands over a compact text map instead of screenshots. It's open source, on <a href="https://github.com/Taylor-Bayouth/browser-agent">GitHub</a>. Take it and do whatever you want with it.</p>
   </div>
 </section>
 </div>
@@ -450,7 +445,7 @@
 <script>
 // The page notices how it was used, and only tells the person using it. Nothing is stored or sent anywhere.
 (function () {
-  var places = { hello:'at the top', game:'on A Walk in the Park', beatstack:'on Beatstack', avery:'on Avery', code:'on the open source projects', work:'on the work history', book:'on the book', photos:'on the photographs', contact:'down here' };
+  var places = { hello:'at the top', game:'on A Walk in the Park', beatstack:'on Beatstack', avery:'on Avery', code:'on Browser Agent', work:'on the work history', book:'on the book', photos:'on the photographs', contact:'down here' };
   var count = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   var seconds = 0, spent = {}, played = {}, end = document.getElementById('contact'), note = document.getElementById('noticed');
 
