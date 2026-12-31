@@ -181,11 +181,15 @@
   #avery .stand p { max-width:600px; }
   #avery h2 { margin-bottom:.36em; font:900 min(6.8vw - 6px, 92px)/.88 Gabarito, "Franklin Fallback", sans-serif; letter-spacing:-.04em; text-wrap:balance; }
   #avery .hand { flex:none; width:clamp(250px, 33vw, 420px); padding-top:52px; }
-  .repo { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px 64px; padding-inline:var(--side); }
-  #code h2 a { display:inline-block; }
-  #code h2 img { display:block; width:clamp(210px, 22vw, 280px); height:auto; }
-  #code h2 a:hover { opacity:.72; }
+  .repo { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:24px 64px; padding-inline:var(--side); }
+  #code h3 a { display:inline-block; }
+  #code h3 img { display:block; width:clamp(242px, 25.3vw, 322px); height:auto; }
+  #code h3 a:hover { opacity:.72; }
   #code p { text-wrap:pretty; }
+  #code p + p { margin-top:.75em; }
+  #code ul { display:grid; grid-template-columns:1fr 1fr; gap:20px 32px; margin:20px 0 0; padding:0; list-style:none; }
+  #code li { color:var(--soft); text-wrap:pretty; }
+  #code li b { display:block; color:var(--ink); font-weight:600; }
 
   /* Work. Logos stand on the line too: --w is the width in px on a wide screen, --s in vw on a phone, --d how far a g or a p hangs below. */
   .firms img { --px:calc(var(--w) * min(1px, .078vw)); flex:none; width:var(--px); margin-bottom:calc(var(--px) * var(--d, 0) * -1); }
@@ -340,13 +344,6 @@
     <picture class="hand"><source srcset="/img/avery/hand-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/avery/hand.svg" alt="A stamped print of a raised finger with a red string tied around it in a bow" width="664" height="940" loading="lazy"></picture>
   </div>
 </section>
-
-<section id="code">
-  <div class="repo">
-    <h2><a href="https://github.com/Taylor-Bayouth/browser-agent"><picture><source srcset="/img/browser-agent/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/browser-agent/logo.svg" alt="Browser Agent" width="1584" height="200" loading="lazy"></picture></a></h2>
-    <p>It lets an AI agent use real Chrome. The browser already knows what's on the page, so it hands over a compact text map instead of screenshots. It's open source, on <a href="https://github.com/Taylor-Bayouth/browser-agent">GitHub</a>. Take it and do whatever you want with it.</p>
-  </div>
-</section>
 </div>
 
 <div id="work">
@@ -364,6 +361,22 @@
       <p class="big">Community.co brings leaders together to share ideas, find their peers and build relationships that turn into real opportunities. I work across product and engineering with the team building the next generation of membership and contributor platforms for publishers like Forbes and TechCrunch.</p>
     </div>
   </div>
+
+  <section id="code">
+    <div class="repo">
+      <h3><a href="https://github.com/Taylor-Bayouth/browser-agent"><picture><source srcset="/img/browser-agent/logo-dark.svg" media="(prefers-color-scheme:dark)"><img src="/img/browser-agent/logo.svg" alt="Browser Agent" width="1584" height="200" loading="lazy"></picture></a></h3>
+      <div>
+        <p>It lets an AI agent use real Chrome. The browser already knows what's on the page, so it hands over a compact text map instead of screenshots. It's open source, on <a href="https://github.com/Taylor-Bayouth/browser-agent">GitHub</a>. Take it and do whatever you want with it.</p>
+        <p>Give it a goal in plain English. It has four modes:</p>
+        <ul>
+          <li><b>Research</b> Digs into a topic and writes a report, with its sources.</li>
+          <li><b>Build a database</b> Goes from page to page and fills in a table, row by row.</li>
+          <li><b>Do a task</b> Does one thing for you, and asks before it sends or buys.</li>
+          <li><b>Watch a webpage</b> Checks back on a schedule and tells you what changed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <div class="job">
     <div class="shelf stand firms in">
