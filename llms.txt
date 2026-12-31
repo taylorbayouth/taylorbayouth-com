@@ -28,7 +28,6 @@
 
 - [Beatstack](https://beatstack.io/): Screenwriting software for Mac. Plan your story beat by beat and write with the outline beside you. $59.99, paid once.
 - [Avery](https://textavery.com/): An AI agent in WhatsApp who reminds you of things you forgot to remember. Tell her your passport expires in April, and she'll bring up the renewal in January. $4.99 a month, cancel any time.
-- [open-classify](https://github.com/taylorbayouth/open-classify): A pre-routing layer for AI products. Small classifiers decide whether a message gets routed, blocked or answered before it reaches the main model.
 - [browser-agent](https://github.com/Taylor-Bayouth/browser-agent): Browser control for LLM agents. Drives real Chrome over CDP and hands the model a compact text map instead of screenshots.
 - [How to Steal the Mona Lisa](https://www.penguinrandomhouse.ca/books/318325/how-to-steal-the-mona-lisa-by-taylor-bayouth/9780399175077): Taylor's illustrated book, a step-by-step guide to seven of history's most priceless heists. Published by Penguin Random House.
 
