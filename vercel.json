@@ -1,4 +1,11 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/walk",
+      "destination": "/a-walk-in-the-park",
+      "permanent": true
+    }
+  ]
 }
